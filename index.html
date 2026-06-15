@@ -1,2192 +1,725 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Elite Solar & Electricals – Power Beyond Limits</title>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.js"></script>
-  <style>
-    :root {
-      --gold: #F5A623;
-      --gold-light: #FFD166;
-      --dark: #0A0D14;
-      --dark-2: #111520;
-      --dark-3: #181D2C;
-      --slate: #1E2538;
-      --text: #E4E8F0;
-      --text-muted: #7A8299;
-    }
-
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      background: var(--dark);
-      color: var(--text);
-      font-family: 'Barlow', sans-serif;
-      overflow-x: hidden;
-    }
-
-    /* NOISE TEXTURE */
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
-      pointer-events: none;
-      z-index: 9999;
-      opacity: 0.4;
-    }
-
-    /* NAV */
-    nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 1000;
-      background: rgba(10, 13, 20, 0.85);
-      backdrop-filter: blur(20px);
-      border-bottom: 1px solid rgba(245, 166, 35, 0.15);
-      transition: all 0.3s ease;
-    }
-    nav.scrolled {
-      background: rgba(10, 13, 20, 0.98);
-      border-bottom-color: rgba(245, 166, 35, 0.3);
-    }
-
-    .nav-inner {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 0 2rem;
-      height: 72px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .logo-text {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 1.7rem;
-      letter-spacing: 0.06em;
-      color: #fff;
-    }
-    .logo-text span { color: var(--gold); }
-
-    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
-    .nav-links a {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 0.9rem;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      text-decoration: none;
-      transition: color 0.2s;
-      position: relative;
-    }
-    .nav-links a::after {
-      content: '';
-      position: absolute;
-      bottom: -4px; left: 0; right: 0;
-      height: 2px;
-      background: var(--gold);
-      transform: scaleX(0);
-      transition: transform 0.25s;
-      transform-origin: left;
-    }
-    .nav-links a:hover { color: var(--gold); }
-    .nav-links a:hover::after { transform: scaleX(1); }
-
-    .nav-cta {
-      background: var(--gold);
-      color: var(--dark) !important;
-      padding: 0.5rem 1.5rem;
-      border-radius: 2px;
-      font-family: 'Barlow Condensed', sans-serif;
-      font-weight: 700;
-      font-size: 0.85rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      text-decoration: none;
-      transition: background 0.2s, transform 0.15s;
-    }
-    .nav-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
-
-    /* HAMBURGER */
-    .hamburger {
-      display: none;
-      flex-direction: column;
-      gap: 5px;
-      cursor: pointer;
-      background: none;
-      border: none;
-      padding: 4px;
-    }
-    .hamburger span {
-      display: block;
-      width: 26px;
-      height: 2px;
-      background: var(--text);
-      transition: all 0.3s;
-    }
-    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-    .hamburger.open span:nth-child(2) { opacity: 0; }
-    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-
-    .mobile-menu {
-      display: none;
-      position: fixed;
-      top: 72px; left: 0; right: 0;
-      background: rgba(10, 13, 20, 0.98);
-      padding: 2rem;
-      z-index: 999;
-      border-bottom: 1px solid rgba(245,166,35,0.2);
-    }
-    .mobile-menu.open { display: flex; flex-direction: column; gap: 1.5rem; }
-    .mobile-menu a {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 1.2rem;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--text);
-      text-decoration: none;
-    }
-
-    /* HERO */
-    .hero {
-      min-height: 100vh;
-      position: relative;
-      display: flex;
-      align-items: center;
-      overflow: hidden;
-    }
-
-    .hero-bg {
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(ellipse 80% 60% at 60% 40%, rgba(245,166,35,0.08) 0%, transparent 70%),
-        radial-gradient(ellipse 50% 50% at 10% 80%, rgba(245,166,35,0.05) 0%, transparent 60%),
-        linear-gradient(160deg, #0A0D14 0%, #111520 50%, #0A0D14 100%);
-    }
-
-    /* CIRCUIT LINES */
-    .circuit-svg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      opacity: 0.07;
-    }
-
-    .hero-inner {
-      position: relative;
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 8rem 2rem 4rem;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      align-items: center;
-      gap: 4rem;
-    }
-
-    .hero-tag {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 0.8rem;
-      font-weight: 600;
-      letter-spacing: 0.25em;
-      text-transform: uppercase;
-      color: var(--gold);
-      border: 1px solid rgba(245,166,35,0.3);
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.35rem 0.9rem;
-      border-radius: 2px;
-      margin-bottom: 1.5rem;
-    }
-    .hero-tag::before {
-      content: '';
-      width: 6px; height: 6px;
-      background: var(--gold);
-      border-radius: 50%;
-      animation: blink 1.5s infinite;
-    }
-
-    @keyframes blink {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.3; }
-    }
-
-    .hero-headline {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: clamp(3.5rem, 7vw, 6.5rem);
-      line-height: 0.92;
-      letter-spacing: 0.02em;
-      color: #fff;
-      margin-bottom: 1.5rem;
-    }
-    .hero-headline .gold { color: var(--gold); }
-    .hero-headline .outline {
-      -webkit-text-stroke: 2px rgba(255,255,255,0.25);
-      color: transparent;
-    }
-
-    .hero-sub {
-      font-size: 1.1rem;
-      font-weight: 300;
-      line-height: 1.7;
-      color: var(--text-muted);
-      max-width: 480px;
-      margin-bottom: 2.5rem;
-    }
-
-    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
-
-    .btn-primary {
-      background: var(--gold);
-      color: var(--dark);
-      font-family: 'Barlow Condensed', sans-serif;
-      font-weight: 700;
-      font-size: 0.9rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      padding: 0.85rem 2rem;
-      border: none;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      transition: all 0.2s;
-      clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
-    }
-    .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
-
-    .btn-secondary {
-      background: transparent;
-      color: var(--text);
-      font-family: 'Barlow Condensed', sans-serif;
-      font-weight: 600;
-      font-size: 0.9rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      padding: 0.85rem 2rem;
-      border: 1px solid rgba(255,255,255,0.2);
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      transition: all 0.2s;
-    }
-    .btn-secondary:hover {
-      border-color: var(--gold);
-      color: var(--gold);
-    }
-
-    /* HERO VISUAL */
-    .hero-visual {
-      position: relative;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-
-    /* HERO IMAGE STYLES */
-    .hero-img-wrap {
-      position: relative;
-      width: 100%;
-      max-width: 480px;
-      z-index: 2;
-    }
-    .hero-img-wrap::before {
-      content: '';
-      position: absolute;
-      inset: -12px;
-      border: 2px solid rgba(245,166,35,0.25);
-      z-index: 0;
-      pointer-events: none;
-    }
-    .hero-img-wrap::after {
-      content: '';
-      position: absolute;
-      bottom: -6px;
-      right: -6px;
-      width: 60%;
-      height: 60%;
-      border-bottom: 3px solid var(--gold);
-      border-right: 3px solid var(--gold);
-      z-index: 0;
-      pointer-events: none;
-    }
-    .hero-img-wrap img {
-      width: 100%;
-      height: 420px;
-      object-fit: cover;
-      display: block;
-      position: relative;
-      z-index: 1;
-      border: 1px solid rgba(245,166,35,0.15);
-    }
-    /* Placeholder shown when no image is set */
-    .hero-img-placeholder {
-      width: 100%;
-      height: 420px;
-      background: var(--dark-3);
-      border: 2px dashed rgba(245,166,35,0.3);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 1rem;
-      position: relative;
-      z-index: 1;
-    }
-    .hero-img-placeholder span:first-child { font-size: 3rem; }
-    .hero-img-placeholder span:last-child {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      text-align: center;
-      padding: 0 2rem;
-    }
-    .hero-img-placeholder span:last-child em {
-      display: block;
-      color: var(--gold);
-      margin-top: 0.4rem;
-      font-style: normal;
-    }
-    /* Gold badge overlay on image */
-    .hero-img-badge {
-      position: absolute;
-      bottom: 1.5rem;
-      left: -1.5rem;
-      background: var(--gold);
-      color: var(--dark);
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 0.85rem;
-      letter-spacing: 0.1em;
-      padding: 0.6rem 1.2rem;
-      z-index: 3;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-    .hero-img-badge::before {
-      content: '⚡';
-      font-size: 0.9rem;
-    }
-    /* Glow behind image */
-    .hero-img-glow {
-      position: absolute;
-      width: 350px;
-      height: 350px;
-      background: radial-gradient(circle, rgba(245,166,35,0.15) 0%, transparent 70%);
-      border-radius: 50%;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      animation: pulse-glow 3s ease-in-out infinite;
-      z-index: 0;
-    }
-    @keyframes pulse-glow {
-      0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.8; }
-      50% { transform: translate(-50%, -50%) scale(1.1); opacity: 1; }
-    }
-
-    .stats-strip {
-      display: flex;
-      gap: 2px;
-      margin-top: 3rem;
-    }
-    .stat-card {
-      flex: 1;
-      background: var(--slate);
-      border-top: 2px solid var(--gold);
-      padding: 1.2rem 1rem;
-      text-align: center;
-    }
-    .stat-num {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 2.2rem;
-      color: var(--gold);
-      letter-spacing: 0.05em;
-      line-height: 1;
-    }
-    .stat-label {
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      margin-top: 0.3rem;
-    }
-
-    /* SECTION COMMONS */
-    section { padding: 6rem 2rem; }
-
-    .section-inner { max-width: 1280px; margin: 0 auto; }
-
-    .section-tag {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.3em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 0.75rem;
-    }
-
-    .section-title {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: clamp(2.5rem, 5vw, 4rem);
-      line-height: 1;
-      letter-spacing: 0.03em;
-      color: #fff;
-      margin-bottom: 1rem;
-    }
-
-    .section-divider {
-      width: 60px;
-      height: 3px;
-      background: var(--gold);
-      margin: 1rem 0 2rem;
-    }
-
-    /* SERVICES */
-    #services { background: var(--dark-2); }
-
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 2px;
-      margin-top: 3rem;
-    }
-
-    .service-card {
-      background: var(--dark-3);
-      padding: 2.5rem;
-      position: relative;
-      overflow: hidden;
-      cursor: default;
-      transition: background 0.3s;
-    }
-    .service-card::before {
-      content: '';
-      position: absolute;
-      bottom: 0; left: 0;
-      width: 0;
-      height: 3px;
-      background: var(--gold);
-      transition: width 0.4s ease;
-    }
-    .service-card:hover::before { width: 100%; }
-    .service-card:hover { background: var(--slate); }
-
-    .service-icon {
-      width: 56px;
-      height: 56px;
-      background: rgba(245,166,35,0.1);
-      border: 1px solid rgba(245,166,35,0.2);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 1.5rem;
-      font-size: 1.6rem;
-    }
-
-    .service-title {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 1.25rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: #fff;
-      margin-bottom: 0.75rem;
-    }
-
-    .service-desc {
-      font-size: 0.92rem;
-      line-height: 1.7;
-      color: var(--text-muted);
-    }
-
-    .service-num {
-      position: absolute;
-      top: 1.5rem;
-      right: 1.5rem;
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 3rem;
-      color: rgba(245,166,35,0.07);
-      line-height: 1;
-    }
-
-    /* WHY US */
-    #why {
-      background: var(--dark);
-      position: relative;
-      overflow: hidden;
-    }
-    #why::before {
-      content: '';
-      position: absolute;
-      right: -200px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 600px;
-      height: 600px;
-      background: radial-gradient(circle, rgba(245,166,35,0.06) 0%, transparent 70%);
-      border-radius: 50%;
-    }
-
-    .why-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4rem;
-      align-items: center;
-    }
-
-    .why-features { display: flex; flex-direction: column; gap: 1.5rem; margin-top: 2rem; }
-
-    .why-item {
-      display: flex;
-      gap: 1.25rem;
-      align-items: flex-start;
-      padding: 1.25rem;
-      border: 1px solid rgba(255,255,255,0.05);
-      transition: border-color 0.3s, background 0.3s;
-    }
-    .why-item:hover {
-      border-color: rgba(245,166,35,0.25);
-      background: rgba(245,166,35,0.03);
-    }
-
-    .why-icon {
-      width: 44px;
-      height: 44px;
-      min-width: 44px;
-      background: rgba(245,166,35,0.12);
-      border: 1px solid rgba(245,166,35,0.25);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.2rem;
-      margin-top: 2px;
-    }
-
-    .why-item-title {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 1.05rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: #fff;
-      margin-bottom: 0.4rem;
-    }
-    .why-item-desc { font-size: 0.88rem; line-height: 1.65; color: var(--text-muted); }
-
-    /* ENERGY METER VISUAL */
-    .energy-display {
-      background: var(--dark-3);
-      border: 1px solid rgba(245,166,35,0.15);
-      padding: 2.5rem;
-      position: relative;
-    }
-    .energy-display::before {
-      content: 'LIVE ENERGY MONITOR';
-      position: absolute;
-      top: -1px; left: 2rem;
-      background: var(--gold);
-      color: var(--dark);
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 0.65rem;
-      font-weight: 700;
-      letter-spacing: 0.2em;
-      padding: 0.25rem 0.75rem;
-    }
-
-    .meter-row { margin-bottom: 1.5rem; }
-    .meter-label {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 0.8rem;
-      font-weight: 600;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      margin-bottom: 0.5rem;
-      display: flex;
-      justify-content: space-between;
-    }
-    .meter-label span { color: var(--gold); }
-    .meter-bar {
-      height: 8px;
-      background: rgba(255,255,255,0.07);
-      border-radius: 0;
-      overflow: hidden;
-    }
-    .meter-fill {
-      height: 100%;
-      background: linear-gradient(90deg, var(--gold) 0%, var(--gold-light) 100%);
-      transform-origin: left;
-      transform: scaleX(0);
-      transition: transform 1.5s cubic-bezier(0.4,0,0.2,1);
-    }
-    .meter-fill.animated { transform: scaleX(1); }
-
-    .big-number {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 5rem;
-      color: var(--gold);
-      line-height: 1;
-      letter-spacing: 0.04em;
-    }
-    .big-label {
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-    }
-
-    /* PROJECTS */
-    #projects { background: var(--dark-2); }
-
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 2px;
-      margin-top: 3rem;
-    }
-
-    .project-card {
-      position: relative;
-      overflow: hidden;
-      aspect-ratio: 4/3;
-      background: var(--dark-3);
-      cursor: pointer;
-    }
-
-    .project-card-bg {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 5rem;
-      opacity: 0.15;
-      transition: transform 0.5s ease, opacity 0.3s;
-    }
-    .project-card-bg img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      opacity: 1;
-    }
-    .project-card:hover .project-card-bg {
-      transform: scale(1.1);
-      opacity: 0.08;
-    }
-    .project-card:hover .project-card-bg img {
-      opacity: 0.6;
-    }
-
-    .project-card-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, rgba(10,13,20,0.95) 30%, transparent 100%);
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      padding: 1.75rem;
-      transform: translateY(20px);
-      transition: transform 0.3s;
-    }
-    .project-card:hover .project-card-overlay { transform: translateY(0); }
-
-    .project-tag {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 0.4rem;
-    }
-    .project-name {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 1.2rem;
-      font-weight: 700;
-      color: #fff;
-      letter-spacing: 0.04em;
-    }
-    .project-detail {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      margin-top: 0.3rem;
-      opacity: 0;
-      transition: opacity 0.3s 0.1s;
-    }
-    .project-card:hover .project-detail { opacity: 1; }
-
-    .project-card:nth-child(1) { --card-color: #F5A623; }
-    .project-card:nth-child(2) { --card-color: #4FC3F7; }
-    .project-card:nth-child(3) { --card-color: #81C784; }
-    .project-card:nth-child(4) { --card-color: #CE93D8; }
-    .project-card:nth-child(5) { --card-color: #FF8A65; }
-    .project-card:nth-child(6) { --card-color: #4DD0E1; }
-    .project-card::after {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 3px;
-      background: var(--card-color);
-    }
-
-    /* PROCESS */
-    #process { background: var(--dark); }
-
-    .process-steps {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 2px;
-      margin-top: 3rem;
-      position: relative;
-    }
-
-    .process-step {
-      background: var(--dark-3);
-      padding: 2rem 1.5rem;
-      position: relative;
-      text-align: center;
-    }
-
-    .step-num {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 4rem;
-      color: rgba(245,166,35,0.12);
-      line-height: 1;
-      position: absolute;
-      top: 1rem;
-      right: 1rem;
-    }
-
-    .step-icon {
-      font-size: 2rem;
-      margin-bottom: 1rem;
-      display: block;
-    }
-
-    .step-title {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 1.05rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #fff;
-      margin-bottom: 0.6rem;
-    }
-
-    .step-desc {
-      font-size: 0.85rem;
-      line-height: 1.6;
-      color: var(--text-muted);
-    }
-
-    /* TESTIMONIALS */
-    #testimonials { background: var(--dark-2); }
-
-    .testimonials-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 2px;
-      margin-top: 3rem;
-    }
-
-    .testimonial-card {
-      background: var(--dark-3);
-      padding: 2rem;
-      position: relative;
-    }
-    .testimonial-card::before {
-      content: '\201C';
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 5rem;
-      color: var(--gold);
-      opacity: 0.2;
-      position: absolute;
-      top: 1rem;
-      left: 1.5rem;
-      line-height: 1;
-    }
-
-    .testimonial-text {
-      font-size: 0.92rem;
-      line-height: 1.75;
-      color: var(--text-muted);
-      margin-bottom: 1.5rem;
-      position: relative;
-      padding-top: 1rem;
-    }
-
-    .testimonial-author {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-    }
-
-    .author-avatar {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 1.1rem;
-      color: var(--dark);
-      background: var(--gold);
-      flex-shrink: 0;
-    }
-
-    .author-name {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: #fff;
-      letter-spacing: 0.05em;
-    }
-    .author-role { font-size: 0.75rem; color: var(--text-muted); }
-
-    .stars { color: var(--gold); font-size: 0.8rem; margin-bottom: 0.5rem; }
-
-    /* CTA BANNER */
-    #cta {
-      background:
-        linear-gradient(135deg, rgba(245,166,35,0.12) 0%, transparent 60%),
-        var(--dark-3);
-      border-top: 1px solid rgba(245,166,35,0.2);
-      border-bottom: 1px solid rgba(245,166,35,0.2);
-      text-align: center;
-      padding: 5rem 2rem;
-    }
-
-    .cta-title {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: clamp(2.5rem, 6vw, 5rem);
-      letter-spacing: 0.04em;
-      color: #fff;
-      margin-bottom: 1rem;
-    }
-    .cta-title .gold { color: var(--gold); }
-
-    .cta-sub {
-      font-size: 1rem;
-      color: var(--text-muted);
-      margin-bottom: 2.5rem;
-      max-width: 500px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    /* CONTACT */
-    #contact { background: var(--dark); }
-
-    .contact-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.5fr;
-      gap: 4rem;
-      margin-top: 3rem;
-    }
-
-    .contact-info { display: flex; flex-direction: column; gap: 1.5rem; }
-
-    .contact-item {
-      display: flex;
-      gap: 1rem;
-      align-items: flex-start;
-    }
-    .contact-icon {
-      width: 44px;
-      height: 44px;
-      min-width: 44px;
-      background: rgba(245,166,35,0.1);
-      border: 1px solid rgba(245,166,35,0.2);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.1rem;
-    }
-    .contact-label {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 0.2rem;
-    }
-    .contact-value { font-size: 0.92rem; color: var(--text-muted); }
-
-    /* FORM */
-    .contact-form { display: flex; flex-direction: column; gap: 1rem; }
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-    .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
-    .form-label {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-    }
-
-    .form-input, .form-select, .form-textarea {
-      background: var(--dark-3);
-      border: 1px solid rgba(255,255,255,0.1);
-      color: var(--text);
-      font-family: 'Barlow', sans-serif;
-      font-size: 0.92rem;
-      padding: 0.85rem 1rem;
-      outline: none;
-      transition: border-color 0.2s;
-      width: 100%;
-    }
-    .form-input:focus, .form-select:focus, .form-textarea:focus {
-      border-color: var(--gold);
-    }
-    .form-select { appearance: none; cursor: pointer; }
-    .form-textarea { resize: vertical; min-height: 120px; }
-
-    .form-submit {
-      background: var(--gold);
-      color: var(--dark);
-      font-family: 'Barlow Condensed', sans-serif;
-      font-weight: 700;
-      font-size: 0.95rem;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      padding: 1rem 2.5rem;
-      border: none;
-      cursor: pointer;
-      clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
-      transition: background 0.2s, transform 0.15s;
-      align-self: flex-start;
-    }
-    .form-submit:hover { background: var(--gold-light); transform: translateY(-2px); }
-
-    /* FOOTER */
-    footer {
-      background: var(--dark-2);
-      border-top: 1px solid rgba(245,166,35,0.15);
-      padding: 3rem 2rem 2rem;
-    }
-
-    .footer-inner { max-width: 1280px; margin: 0 auto; }
-
-    .footer-top {
-      display: grid;
-      grid-template-columns: 2fr 1fr 1fr 1fr;
-      gap: 3rem;
-      margin-bottom: 3rem;
-    }
-
-    .footer-brand p {
-      font-size: 0.88rem;
-      line-height: 1.7;
-      color: var(--text-muted);
-      margin-top: 1rem;
-      max-width: 300px;
-    }
-
-    .footer-col-title {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 1rem;
-    }
-
-    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
-    .footer-links a {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-    .footer-links a:hover { color: var(--text); }
-
-    .footer-bottom {
-      border-top: 1px solid rgba(255,255,255,0.06);
-      padding-top: 1.5rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-
-    .footer-copy { font-size: 0.8rem; color: var(--text-muted); }
-    .footer-copy span { color: var(--gold); }
-
-    .footer-badge {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      border: 1px solid rgba(255,255,255,0.1);
-      padding: 0.35rem 0.9rem;
-    }
-
-    /* SCROLL REVEAL */
-    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
-    .reveal-left { opacity: 0; transform: translateX(-40px); transition: opacity 0.7s ease, transform 0.7s ease; }
-    .reveal-left.visible { opacity: 1; transform: translateX(0); }
-    .reveal-right { opacity: 0; transform: translateX(40px); transition: opacity 0.7s ease, transform 0.7s ease; }
-    .reveal-right.visible { opacity: 1; transform: translateX(0); }
-
-    /* RESPONSIVE */
-    @media (max-width: 1024px) {
-      .projects-grid { grid-template-columns: repeat(2, 1fr); }
-      .process-steps { grid-template-columns: repeat(2, 1fr); }
-      .footer-top { grid-template-columns: 1fr 1fr; }
-    }
-
-    @media (max-width: 768px) {
-      .nav-links, .nav-cta { display: none; }
-      .hamburger { display: flex; }
-      .hero-inner { grid-template-columns: 1fr; gap: 2rem; padding-top: 7rem; }
-      .hero-visual { display: none; }
-      .stats-strip { flex-wrap: wrap; }
-      .stat-card { flex-basis: calc(50% - 1px); }
-      .why-grid { grid-template-columns: 1fr; }
-      .testimonials-grid { grid-template-columns: 1fr; }
-      .projects-grid { grid-template-columns: 1fr; }
-      .process-steps { grid-template-columns: 1fr 1fr; }
-      .contact-grid { grid-template-columns: 1fr; }
-      .form-row { grid-template-columns: 1fr; }
-      .footer-top { grid-template-columns: 1fr; gap: 2rem; }
-      #galleryGrid { grid-template-columns: repeat(2, 1fr) !important; }
-    }
-
-    /* FORM SUCCESS */
-    .form-success {
-      display: none;
-      background: rgba(245,166,35,0.1);
-      border: 1px solid rgba(245,166,35,0.3);
-      padding: 1rem 1.5rem;
-      font-size: 0.9rem;
-      color: var(--gold);
-      margin-top: 0.5rem;
-    }
-
-    /* SCROLL TO TOP */
-    .scroll-top {
-      position: fixed;
-      bottom: 2rem;
-      right: 2rem;
-      width: 44px;
-      height: 44px;
-      background: var(--gold);
-      color: var(--dark);
-      border: none;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.1rem;
-      opacity: 0;
-      transform: translateY(10px);
-      transition: all 0.3s;
-      z-index: 999;
-      clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
-    }
-    .scroll-top.visible { opacity: 1; transform: translateY(0); }
-    .scroll-top:hover { background: var(--gold-light); }
-
-    /* ANIMATED COUNTER */
-    .counter { display: inline-block; }
-
-    /* GALLERY */
-    .gal-item:hover img { transform: scale(1.06); }
-    .gal-item:hover .gal-overlay { opacity: 1 !important; }
-
-    /* LIGHTBOX */
-    #lightbox { display: none; }
-    #lightbox.open { display: flex !important; }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Elite Solar | Power Beyond Limits</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          navy: { 950: '#070D18', 900: '#0B1426', 800: '#101D35', 700: '#1A2A4A' },
+          solar: { 400: '#FFD23F', 500: '#FFC700', 600: '#F0B400' },
+          leaf: { 400: '#4ADE80', 500: '#22C55E', 600: '#16A34A' },
+        },
+        fontFamily: {
+          display: ['Space Grotesk', 'sans-serif'],
+          body: ['Inter', 'sans-serif'],
+        },
+        animation: {
+          'fade-up': 'fadeUp 0.8s ease-out forwards',
+          'fade-in': 'fadeIn 1s ease-out forwards',
+          'float': 'float 6s ease-in-out infinite',
+          'pulse-slow': 'pulseSlow 3s ease-in-out infinite',
+        },
+        keyframes: {
+          fadeUp: { '0%': { opacity: 0, transform: 'translateY(30px)' }, '100%': { opacity: 1, transform: 'translateY(0)' } },
+          fadeIn: { '0%': { opacity: 0 }, '100%': { opacity: 1 } },
+          float: { '0%,100%': { transform: 'translateY(0px)' }, '50%': { transform: 'translateY(-12px)' } },
+          pulseSlow: { '0%,100%': { opacity: 1 }, '50%': { opacity: 0.6 } },
+        }
+      }
+    }
+  }
+</script>
+<style>
+  body { font-family: 'Inter', sans-serif; background-color: #070D18; }
+  h1,h2,h3,h4, .font-display { font-family: 'Space Grotesk', sans-serif; }
+
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease-out, transform 0.8s ease-out; }
+  .reveal.show { opacity: 1; transform: translateY(0); }
+
+  .sun-gradient {
+    background: linear-gradient(135deg, #FFD23F 0%, #FFC700 50%, #F0B400 100%);
+  }
+  .text-gradient {
+    background: linear-gradient(135deg, #FFD23F 0%, #4ADE80 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .grid-pattern {
+    background-image:
+      linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  .glow-card:hover { box-shadow: 0 0 0 1px rgba(255,199,0,0.3), 0 20px 60px -20px rgba(255,199,0,0.25); }
+  .leaf-glow:hover { box-shadow: 0 0 0 1px rgba(34,197,94,0.3), 0 20px 60px -20px rgba(34,197,94,0.3); }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar { width: 10px; }
+  ::-webkit-scrollbar-track { background: #0B1426; }
+  ::-webkit-scrollbar-thumb { background: #1A2A4A; border-radius: 10px; }
+  ::-webkit-scrollbar-thumb:hover { background: #FFC700; }
+
+  .whatsapp-pulse::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    background: #22C55E;
+    animation: ping-slow 2.5s cubic-bezier(0,0,0.2,1) infinite;
+  }
+  @keyframes ping-slow {
+    0% { transform: scale(1); opacity: 0.6; }
+    75%, 100% { transform: scale(1.9); opacity: 0; }
+  }
+
+  .nav-link { position: relative; }
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0; bottom: -4px;
+    width: 0; height: 2px;
+    background: #FFC700;
+    transition: width 0.3s ease;
+  }
+  .nav-link:hover::after { width: 100%; }
+</style>
 </head>
-<body>
+<body class="text-slate-200 antialiased">
 
-<!-- NAV -->
-<nav id="navbar">
-  <div class="nav-inner">
-    <div class="logo-text">ELITE <span>SOLAR</span> & ELECTRICALS</div>
-    <ul class="nav-links">
-      <li><a href="#services">Services</a></li>
-      <li><a href="#why">Why Us</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#gallery">Gallery</a></li>
-      <li><a href="#ceo">About</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-    <a href="#contact" class="nav-cta">Get a Quote</a>
-    <button class="hamburger" id="hamburger" aria-label="Menu">
-      <span></span><span></span><span></span>
+<!-- ===================== NAVBAR ===================== -->
+<header id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-300">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 flex items-center justify-between py-4">
+    <a href="#home" class="flex items-center gap-3 group">
+      <div class="w-11 h-11 rounded-xl sun-gradient flex items-center justify-center font-display font-bold text-navy-950 text-xl shadow-lg shadow-solar-500/20 group-hover:rotate-90 transition-transform duration-500">
+        ES
+      </div>
+      <div class="leading-tight">
+        <p class="font-display font-bold text-lg text-white tracking-tight">Elite Solar</p>
+        <p class="text-[11px] uppercase tracking-[0.2em] text-leaf-400 -mt-0.5">Power Beyond Limits</p>
+      </div>
+    </a>
+
+    <nav class="hidden lg:flex items-center gap-9 text-sm font-medium text-slate-300">
+      <a href="#home" class="nav-link hover:text-white transition-colors">Home</a>
+      <a href="#about" class="nav-link hover:text-white transition-colors">About</a>
+      <a href="#services" class="nav-link hover:text-white transition-colors">Services</a>
+      <a href="#projects" class="nav-link hover:text-white transition-colors">Projects</a>
+      <a href="#why-us" class="nav-link hover:text-white transition-colors">Why Us</a>
+      <a href="#contact" class="nav-link hover:text-white transition-colors">Contact</a>
+    </nav>
+
+    <div class="hidden lg:flex items-center gap-3">
+      <a href="https://wa.me/2348038971851?text=Hello%20Elite%20Solar" target="_blank"
+         class="inline-flex items-center gap-2 sun-gradient text-navy-950 font-display font-semibold text-sm px-5 py-2.5 rounded-full hover:scale-105 hover:shadow-xl hover:shadow-solar-500/30 transition-all duration-300">
+        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M17.6 6.32A8.86 8.86 0 0 0 12.05 4a8.94 8.94 0 0 0-7.74 13.4L3 21l3.7-1.28a8.9 8.9 0 0 0 4.32 1.1h.01a8.94 8.94 0 0 0 7.73-13.4 8.9 8.9 0 0 0-1.16-1.1zm-5.55 13.7a7.4 7.4 0 0 1-3.78-1.03l-.27-.16-2.81.97.94-2.74-.18-.28a7.43 7.43 0 0 1 11.6-9.04 7.4 7.4 0 0 1 2.17 5.26 7.46 7.46 0 0 1-7.67 7.02zm4.07-5.56c-.22-.11-1.32-.65-1.52-.72-.2-.08-.35-.11-.5.11-.15.22-.57.72-.7.87-.13.15-.26.16-.48.05-.22-.1-.93-.34-1.78-1.1-.66-.59-1.1-1.31-1.23-1.53-.13-.22-.01-.34.1-.46.11-.11.25-.29.37-.43.12-.15.16-.25.24-.41.08-.16.04-.31-.04-.43-.08-.11-.41-.99-.56-1.36-.15-.36-.3-.31-.42-.32-.11 0-.24-.01-.37-.01-.13 0-.34.05-.52.25-.18.2-.69.67-.69 1.63 0 .96.7 1.89.8 2.02.1.13 1.36 2.08 3.32 2.83 1.96.75 1.96.5 2.31.47.35-.03 1.13-.46 1.29-.91.16-.45.16-.83.11-.91-.05-.08-.18-.13-.4-.24z"/></svg>
+        Get a Quote
+      </a>
+    </div>
+
+    <!-- mobile menu button -->
+    <button id="menu-btn" class="lg:hidden text-white p-2" aria-label="Toggle menu">
+      <svg id="icon-open" class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
+      <svg id="icon-close" class="w-7 h-7 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
     </button>
   </div>
-</nav>
 
-<div class="mobile-menu" id="mobileMenu">
-  <a href="#services" onclick="closeMobile()">Services</a>
-  <a href="#why" onclick="closeMobile()">Why Us</a>
-  <a href="#projects" onclick="closeMobile()">Projects</a>
-  <a href="#gallery" onclick="closeMobile()">Gallery</a>
-  <a href="#ceo" onclick="closeMobile()">About</a>
-  <a href="#contact" onclick="closeMobile()">Contact</a>
-  <a href="#contact" onclick="closeMobile()" class="btn-primary" style="justify-content:center">Get a Quote</a>
-</div>
+  <!-- mobile menu -->
+  <div id="mobile-menu" class="hidden lg:hidden bg-navy-900/98 backdrop-blur-md border-t border-white/5">
+    <div class="flex flex-col px-6 py-4 gap-3 text-slate-200 font-medium">
+      <a href="#home" class="mobile-link py-2 border-b border-white/5">Home</a>
+      <a href="#about" class="mobile-link py-2 border-b border-white/5">About</a>
+      <a href="#services" class="mobile-link py-2 border-b border-white/5">Services</a>
+      <a href="#projects" class="mobile-link py-2 border-b border-white/5">Projects</a>
+      <a href="#why-us" class="mobile-link py-2 border-b border-white/5">Why Us</a>
+      <a href="#contact" class="mobile-link py-2 border-b border-white/5">Contact</a>
+      <a href="https://wa.me/2348038971851?text=Hello%20Elite%20Solar" target="_blank"
+         class="mt-2 text-center sun-gradient text-navy-950 font-display font-semibold px-5 py-3 rounded-full">
+        Get a Quote on WhatsApp
+      </a>
+    </div>
+  </div>
+</header>
 
-<!-- HERO -->
-<section class="hero" id="home">
-  <div class="hero-bg"></div>
+<!-- ===================== HERO ===================== -->
+<section id="home" class="relative min-h-screen flex items-center overflow-hidden grid-pattern">
+  <!-- Background image -->
+  <div class="absolute inset-0">
+    <img src="hero.jpg" alt="Solar panel installation under bright sky" class="w-full h-full object-cover opacity-30">
+    <div class="absolute inset-0 bg-gradient-to-b from-navy-950/80 via-navy-950/70 to-navy-950"></div>
+    <div class="absolute inset-0 bg-gradient-to-r from-navy-950 via-transparent to-navy-950/60"></div>
+  </div>
 
-  <svg class="circuit-svg" viewBox="0 0 1440 900" xmlns="http://www.w3.org/2000/svg">
-    <path d="M0 450 H200 V200 H400 V350 H600 V100 H900 V300 H1100 V150 H1440" stroke="#F5A623" stroke-width="1.5" fill="none"/>
-    <path d="M0 650 H150 V500 H350 V650 H550 V400 H800 V600 H1050 V450 H1440" stroke="#F5A623" stroke-width="1" fill="none"/>
-    <circle cx="200" cy="200" r="5" fill="#F5A623"/>
-    <circle cx="400" cy="200" r="5" fill="#F5A623"/>
-    <circle cx="600" cy="100" r="5" fill="#F5A623"/>
-    <circle cx="900" cy="300" r="5" fill="#F5A623"/>
-    <circle cx="150" cy="500" r="4" fill="#F5A623"/>
-    <circle cx="550" cy="400" r="4" fill="#F5A623"/>
-    <circle cx="800" cy="600" r="4" fill="#F5A623"/>
-    <rect x="590" y="90" width="20" height="20" fill="none" stroke="#F5A623" stroke-width="1.5"/>
-    <rect x="890" y="290" width="20" height="20" fill="none" stroke="#F5A623" stroke-width="1.5"/>
-  </svg>
+  <!-- ambient glow shapes -->
+  <div class="absolute -top-32 -right-32 w-[28rem] h-[28rem] bg-solar-500/10 rounded-full blur-[120px] animate-pulse-slow"></div>
+  <div class="absolute bottom-0 -left-32 w-[26rem] h-[26rem] bg-leaf-500/10 rounded-full blur-[120px] animate-pulse-slow"></div>
 
-  <div class="hero-inner">
-    <div class="hero-content">
-      <div class="hero-tag">Licensed & Certified Installers</div>
-      <h1 class="hero-headline">
-        POWER<br>
-        <span class="gold">BEYOND</span><br>
-        <span class="outline">LIMITS</span>
+  <div class="relative max-w-7xl mx-auto px-6 lg:px-10 pt-32 pb-24 w-full">
+    <div class="max-w-3xl">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-leaf-500/30 bg-leaf-500/5 text-leaf-400 text-xs font-semibold uppercase tracking-widest mb-6 animate-fade-in">
+        <span class="w-2 h-2 rounded-full bg-leaf-500 animate-pulse"></span>
+        Solar &amp; Electrical Engineering — Jos, Nigeria
+      </div>
+
+      <h1 class="font-display font-bold text-5xl sm:text-6xl lg:text-7xl text-white leading-[1.05] tracking-tight animate-fade-up" style="animation-delay:.1s">
+        Power <span class="text-gradient">Beyond</span> Limits.
       </h1>
-      <p class="hero-sub">Elite Solar & Electricals delivers world-class solar panel installations, electrical systems, and energy solutions that keep your home and business running at full power — day and night.</p>
-      <div class="hero-btns">
-        <a href="#contact" class="btn-primary">⚡ Get Free Quote</a>
-        <a href="#services" class="btn-secondary">Our Services →</a>
+
+      <p class="mt-6 text-lg sm:text-xl text-slate-300 leading-relaxed max-w-xl animate-fade-up" style="animation-delay:.25s">
+        Elite Solar designs, installs and maintains dependable solar power and electrical systems for homes and businesses — engineered for Nigeria's grid reality, built to outlast it.
+      </p>
+
+      <div class="mt-10 flex flex-wrap items-center gap-4 animate-fade-up" style="animation-delay:.4s">
+        <a href="https://wa.me/2348038971851?text=Hello%20Elite%20Solar" target="_blank"
+           class="group inline-flex items-center gap-3 sun-gradient text-navy-950 font-display font-semibold text-base px-7 py-4 rounded-full shadow-xl shadow-solar-500/20 hover:scale-105 hover:shadow-2xl hover:shadow-solar-500/40 transition-all duration-300">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.6 6.32A8.86 8.86 0 0 0 12.05 4a8.94 8.94 0 0 0-7.74 13.4L3 21l3.7-1.28a8.9 8.9 0 0 0 4.32 1.1h.01a8.94 8.94 0 0 0 7.73-13.4 8.9 8.9 0 0 0-1.16-1.1zm-5.55 13.7a7.4 7.4 0 0 1-3.78-1.03l-.27-.16-2.81.97.94-2.74-.18-.28a7.43 7.43 0 0 1 11.6-9.04 7.4 7.4 0 0 1 2.17 5.26 7.46 7.46 0 0 1-7.67 7.02zm4.07-5.56c-.22-.11-1.32-.65-1.52-.72-.2-.08-.35-.11-.5.11-.15.22-.57.72-.7.87-.13.15-.26.16-.48.05-.22-.1-.93-.34-1.78-1.1-.66-.59-1.1-1.31-1.23-1.53-.13-.22-.01-.34.1-.46.11-.11.25-.29.37-.43.12-.15.16-.25.24-.41.08-.16.04-.31-.04-.43-.08-.11-.41-.99-.56-1.36-.15-.36-.3-.31-.42-.32-.11 0-.24-.01-.37-.01-.13 0-.34.05-.52.25-.18.2-.69.67-.69 1.63 0 .96.7 1.89.8 2.02.1.13 1.36 2.08 3.32 2.83 1.96.75 1.96.5 2.31.47.35-.03 1.13-.46 1.29-.91.16-.45.16-.83.11-.91-.05-.08-.18-.13-.4-.24z"/></svg>
+          Get Quote on WhatsApp
+        </a>
+        <a href="#services"
+           class="inline-flex items-center gap-2 border border-white/15 hover:border-white/40 bg-white/[0.03] hover:bg-white/[0.07] text-white font-display font-semibold text-base px-7 py-4 rounded-full transition-all duration-300">
+          View Our Services
+          <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" /></svg>
+        </a>
       </div>
 
-      <div class="stats-strip" style="margin-top:3rem">
-        <div class="stat-card">
-          <div class="stat-num"><span class="counter" data-target="500">0</span>+</div>
-          <div class="stat-label">Installations</div>
+      <!-- stats -->
+      <div class="mt-16 grid grid-cols-3 gap-6 max-w-lg animate-fade-up" style="animation-delay:.55s">
+        <div>
+          <p class="font-display font-bold text-3xl sm:text-4xl text-white">250<span class="text-solar-500">+</span></p>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1">Installations Completed</p>
         </div>
-        <div class="stat-card">
-          <div class="stat-num"><span class="counter" data-target="12">0</span>+</div>
-          <div class="stat-label">Years Experience</div>
+        <div>
+          <p class="font-display font-bold text-3xl sm:text-4xl text-white">10<span class="text-leaf-500">yrs</span></p>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1">Field Experience</p>
         </div>
-        <div class="stat-card">
-          <div class="stat-num"><span class="counter" data-target="98">0</span>%</div>
-          <div class="stat-label">Satisfaction Rate</div>
+        <div>
+          <p class="font-display font-bold text-3xl sm:text-4xl text-white">24<span class="text-solar-500">/7</span></p>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1">Support &amp; Maintenance</p>
         </div>
-        <div class="stat-card">
-          <div class="stat-num"><span class="counter" data-target="24">0</span>/7</div>
-          <div class="stat-label">Support</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- HERO RIGHT: IMAGE — replace src with your actual hero image path -->
-    <div class="hero-visual">
-      <div class="hero-img-glow"></div>
-      <div class="hero-img-wrap">
-        <!--
-          =====================================================
-          HERO IMAGE — place your image file here.
-          Replace the src below with your image path, e.g.:
-            src="images/hero-solar.jpg"
-          Recommended size: 800x900px or taller portrait crop.
-          =====================================================
-        -->
-        <img src="images/083abec5-d750-44d5-8a35-dfa4cc5cdfc0.jpeg"
-             alt="Elite Solar Installation"
-             onerror="this.style.display='none'; document.getElementById('heroPlaceholder').style.display='flex';">
-        <div id="heroPlaceholder" class="hero-img-placeholder" style="display:none;">
-          <span>⚡</span>
-          <span>Place your hero image here<em>images/hero-solar.jpg</em></span>
-        </div>
-        <div class="hero-img-badge">Nigeria's #1 Solar Installer</div>
       </div>
     </div>
   </div>
-</section>
 
-<!-- SERVICES -->
-<section id="services">
-  <div class="section-inner">
-    <div class="reveal">
-      <div class="section-tag">What We Do</div>
-      <h2 class="section-title">OUR SERVICES</h2>
-      <div class="section-divider"></div>
-    </div>
-    <div class="services-grid">
-      <div class="service-card reveal">
-        <div class="service-num">01</div>
-        <div class="service-icon">☀️</div>
-        <div class="service-title">Solar Panel Installation</div>
-        <p class="service-desc">Complete residential and commercial solar panel systems. From site survey to grid connection — we handle everything with certified precision.</p>
-      </div>
-      <!-- <div class="service-card reveal">
-        <div class="service-num">02</div>
-        <div class="service-icon">🔋</div>
-        <div class="service-title">Battery Storage Systems</div>
-        <p class="service-desc">High-capacity lithium battery storage solutions to store excess solar energy and power your home through outages and peak hours.</p>
-      </div> -->
-      <div class="service-card reveal">
-        <div class="service-num">03</div>
-        <div class="service-icon">⚡</div>
-        <div class="service-title">Electrical Installations</div>
-        <p class="service-desc">Full-scope electrical wiring, panel upgrades, consumer units, and industrial power distribution for residential and commercial projects.</p>
-      </div>
-      <div class="service-card reveal">
-        <div class="service-num">04</div>
-        <div class="service-icon">🏭</div>
-        <div class="service-title">Industrial Power Systems</div>
-        <p class="service-desc">Heavy-duty electrical infrastructure for factories, warehouses, and industrial facilities with load balancing and surge protection.</p>
-      </div>
-      <div class="service-card reveal">
-        <div class="service-num">05</div>
-        <div class="service-icon">🔧</div>
-        <div class="service-title">Maintenance & Repair</div>
-        <p class="service-desc">Preventive maintenance schedules, fault diagnosis, panel cleaning, inverter repair, and 24/7 emergency call-out services.</p>
-      </div>
-      <!-- <div class="service-card reveal">
-        <div class="service-num">06</div>
-        <div class="service-icon">📊</div>
-        <div class="service-title">Energy Audit & Consulting</div>
-        <p class="service-desc">Professional energy audits to identify savings opportunities, optimize consumption, and design the most cost-effective solar solution for your needs.</p>
-      </div> -->
-    </div>
+  <!-- scroll indicator -->
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-slate-400 animate-float">
+    <span class="text-xs uppercase tracking-widest">Scroll</span>
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" /></svg>
   </div>
 </section>
 
-<!-- WHY US -->
-<section id="why">
-  <div class="section-inner">
-    <div class="why-grid">
-      <div class="reveal-left">
-        <div class="section-tag">Why Choose Elite</div>
-        <h2 class="section-title">BUILT ON TRUST, POWERED BY EXPERTISE</h2>
-        <div class="section-divider"></div>
-        <p style="color:var(--text-muted); font-size:0.95rem; line-height:1.75; margin-bottom:2rem">With over a decade of delivering reliable electrical and solar solutions, Elite Solar & Electricals has become the most trusted name in the industry — combining technical excellence with honest, transparent service.</p>
+<!-- ===================== ABOUT ===================== -->
+<section id="about" class="relative py-24 lg:py-32 bg-navy-900 overflow-hidden">
+  <div class="absolute top-0 right-0 w-96 h-96 bg-leaf-500/5 rounded-full blur-[100px]"></div>
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="grid lg:grid-cols-2 gap-16 items-center">
 
-        <div class="why-features">
-          <div class="why-item">
-            <div class="why-icon">🏆</div>
+      <div class="reveal order-2 lg:order-1">
+        <div class="relative">
+          <div class="rounded-2xl overflow-hidden border border-white/10 shadow-2xl shadow-black/40">
+            <img src="images/083abec5-d750-44d5-8a35-dfa4cc5cdfc0.jpeg" alt="Elite Solar engineering team at work" class="w-full h-[420px] object-cover">
+          </div>
+          <div class="absolute -bottom-6 -right-6 sm:-right-10 bg-navy-800 border border-white/10 rounded-2xl px-6 py-5 shadow-xl backdrop-blur-md">
+            <p class="font-display font-bold text-2xl text-leaf-400">Titus Amos</p>
+            <p class="text-xs text-slate-400 uppercase tracking-widest mt-1">Founder &amp; CEO</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal order-1 lg:order-2">
+        <span class="text-leaf-400 text-xs font-bold uppercase tracking-[0.3em]">About Elite Solar</span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-white mt-4 leading-tight">
+          Engineering reliable power for Jos and beyond.
+        </h2>
+        <p class="mt-6 text-slate-300 leading-relaxed text-base sm:text-lg">
+          Based in Dadin Kowa, Kangan Sarki, Jos, Elite Solar was founded on a simple promise — power that works, every time. Under the leadership of CEO <span class="text-white font-semibold">Titus Amos</span>, our team of certified engineers designs and installs solar power systems, electrical wiring and backup solutions built specifically for the realities of Nigerian homes and businesses.
+        </p>
+        <p class="mt-4 text-slate-300 leading-relaxed text-base sm:text-lg">
+          From rooftop solar arrays to full electrical rewiring, every project is delivered with precision, durability and a commitment that lives up to our motto: <span class="text-solar-500 font-semibold">Power Beyond Limits</span>.
+        </p>
+
+        <div class="mt-8 grid grid-cols-2 gap-4">
+          <div class="flex items-start gap-3 p-4 rounded-xl bg-white/[0.03] border border-white/5">
+            <div class="w-9 h-9 rounded-lg bg-solar-500/10 flex items-center justify-center text-solar-500 shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+            </div>
             <div>
-              <div class="why-item-title">Certified Professionals</div>
-              <p class="why-item-desc">All our engineers are fully licensed and certified, staying current with the latest industry standards and regulations.</p>
+              <p class="text-white font-semibold text-sm">Location</p>
+              <p class="text-slate-400 text-xs mt-1 leading-relaxed">Dadin Kowa, Kangan Sarki, Jos, Nigeria</p>
             </div>
           </div>
-          <div class="why-item">
-            <div class="why-icon">🛡️</div>
-            <div>
-              <div class="why-item-title">10-Year Workmanship Warranty</div>
-              <p class="why-item-desc">We stand behind every installation with a comprehensive warranty covering parts, labor, and performance guarantees.</p>
+          <div class="flex items-start gap-3 p-4 rounded-xl bg-white/[0.03] border border-white/5">
+            <div class="w-9 h-9 rounded-lg bg-leaf-500/10 flex items-center justify-center text-leaf-500 shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
             </div>
-          </div>
-          <div class="why-item">
-            <div class="why-icon">💰</div>
             <div>
-              <div class="why-item-title">Flexible Financing</div>
-              <p class="why-item-desc">Affordable payment plans and financing options to make premium solar energy accessible to every home and business.</p>
-            </div>
-          </div>
-          <div class="why-item">
-            <div class="why-icon">⚡</div>
-            <div>
-              <div class="why-item-title">Premium Equipment Only</div>
-              <p class="why-item-desc">We exclusively install Tier-1 panels and inverters from globally recognized manufacturers with proven track records.</p>
+              <p class="text-white font-semibold text-sm">Our Motto</p>
+              <p class="text-slate-400 text-xs mt-1 leading-relaxed">Power Beyond Limits</p>
             </div>
           </div>
         </div>
       </div>
 
-      <div class="reveal-right">
-        <div class="energy-display">
-          <div style="display:flex; gap:2rem; margin-bottom:2rem; padding-top:1rem">
-            <div>
-              <div class="big-number counter" data-target="2.4">0</div>
-              <div class="big-label">MW Installed Capacity</div>
-            </div>
-            <div>
-              <div class="big-number" style="color:var(--text-muted); font-size:2rem; margin-top:1rem">—</div>
-            </div>
-            <div>
-              <div class="big-number counter" data-target="340">0</div>
-              <div class="big-label">Tons CO₂ Saved/Year</div>
-            </div>
-          </div>
-
-          <div class="meter-row">
-            <div class="meter-label">Solar Energy Output <span id="solar-pct">94%</span></div>
-            <div class="meter-bar"><div class="meter-fill" style="width:94%" id="solar-bar"></div></div>
-          </div>
-          <div class="meter-row">
-            <div class="meter-label">Battery Storage <span id="bat-pct">78%</span></div>
-            <div class="meter-bar"><div class="meter-fill" style="width:78%" id="bat-bar"></div></div>
-          </div>
-          <div class="meter-row">
-            <div class="meter-label">Grid Independence <span id="grid-pct">89%</span></div>
-            <div class="meter-bar"><div class="meter-fill" style="width:89%" id="grid-bar"></div></div>
-          </div>
-          <div class="meter-row">
-            <div class="meter-label">Customer Satisfaction <span id="csat-pct">98%</span></div>
-            <div class="meter-bar"><div class="meter-fill" style="width:98%" id="csat-bar"></div></div>
-          </div>
-
-          <div style="margin-top:1.5rem; padding-top:1.5rem; border-top:1px solid rgba(255,255,255,0.07); display:flex; gap:1rem; flex-wrap:wrap">
-            <div style="background:rgba(245,166,35,0.1); border:1px solid rgba(245,166,35,0.2); padding:0.6rem 1rem; font-family:'Barlow Condensed',sans-serif; font-size:0.75rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold)">✓ ISO Certified</div>
-            <div style="background:rgba(245,166,35,0.1); border:1px solid rgba(245,166,35,0.2); padding:0.6rem 1rem; font-family:'Barlow Condensed',sans-serif; font-size:0.75rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold)">✓ COREN Approved</div>
-            <div style="background:rgba(245,166,35,0.1); border:1px solid rgba(245,166,35,0.2); padding:0.6rem 1rem; font-family:'Barlow Condensed',sans-serif; font-size:0.75rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold)">✓ Insured & Bonded</div>
-          </div>
-        </div>
-      </div>
     </div>
   </div>
 </section>
 
-<!-- PROJECTS -->
-<section id="projects">
-  <div class="section-inner">
-    <div class="reveal">
-      <div class="section-tag">Our Work</div>
-      <h2 class="section-title">FEATURED PROJECTS</h2>
-      <div class="section-divider"></div>
+<!-- ===================== SERVICES ===================== -->
+<section id="services" class="relative py-24 lg:py-32 bg-navy-950 grid-pattern">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="text-center max-w-2xl mx-auto reveal">
+      <span class="text-solar-500 text-xs font-bold uppercase tracking-[0.3em]">What We Do</span>
+      <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-white mt-4">Our Services</h2>
+      <p class="mt-4 text-slate-400 text-base sm:text-lg">
+        Full-cycle solar and electrical solutions — from consultation and design to installation, maintenance and long-term support.
+      </p>
     </div>
-    <div class="projects-grid">
-      <div class="project-card reveal">
-        <div class="project-card-bg"><img src="images/8406818b-af2a-42a5-b22d-c2534ab212c2.jpeg" alt=""></div>
-        <div class="project-card-overlay">
-          <div class="project-tag">Residential Solar</div>
-          <div class="project-name">Lekki Phase 1 Residence</div>
-          <div class="project-detail">15kW hybrid system · 3-day installation · 95% grid independence achieved</div>
-        </div>
-      </div>
-      <div class="project-card reveal">
-        <div class="project-card-bg"><img src="images/b5dcaa81-cf6f-4976-8625-c0733f63c595.jpeg" alt=""></div>
-        <div class="project-card-overlay">
-          <div class="project-tag">Commercial Electrical</div>
-          <div class="project-name">Victoria Island Office Complex</div>
-          <div class="project-detail">Full rewiring · 500kVA transformer · Smart BMS integration</div>
-        </div>
-      </div>
-      <div class="project-card reveal">
-        <div class="project-card-bg"><img src="images/8406818b-af2a-42a5-b22d-c2534ab212c2.jpeg" alt=""></div>
-        <div class="project-card-overlay">
-          <div class="project-tag">Industrial</div>
-          <div class="project-name">Ikeja Industrial Estate</div>
-          <div class="project-detail">200kW solar farm · Industrial distribution panels · Completed in 3 weeks</div>
-        </div>
-      </div>
-      <div class="project-card reveal">
-        <div class="project-card-bg"><img src="images/b5dcaa81-cf6f-4976-8625-c0733f63c595.jpeg" alt=""></div>
-        <div class="project-card-overlay">
-          <div class="project-tag">Battery Storage</div>
-          <div class="project-name">Abuja Clinic Battery Bank</div>
-          <div class="project-detail">100kWh lithium battery storage · 24-hour backup coverage</div>
-        </div>
-      </div>
-      <div class="project-card reveal">
-        <div class="project-card-bg"><img src="images/8406818b-af2a-42a5-b22d-c2534ab212c2.jpeg" alt=""></div>
-        <div class="project-card-overlay">
-          <div class="project-tag">Estate Solar</div>
-          <div class="project-name">Ikoyi Estate Community Solar</div>
-          <div class="project-detail">Shared 80kW system · 45 units powered · Metered distribution</div>
-        </div>
-      </div>
-      <div class="project-card reveal">
-        <div class="project-card-bg"><img src="images/c4909bdb-5ac0-414a-bfc6-dccb3798e599.jpeg" alt=""></div>
-        <div class="project-card-overlay">
-          <div class="project-tag">Education</div>
-          <div class="project-name">Lagos State School Grid</div>
-          <div class="project-detail">Solar + electrical upgrade across 12 schools · Government contract</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
 
-<!-- PROCESS -->
-<section id="process">
-  <div class="section-inner">
-    <div class="reveal" style="text-align:center; margin-bottom:1rem">
-      <div class="section-tag" style="justify-content:center; display:flex">How It Works</div>
-      <h2 class="section-title">FROM QUOTE TO POWER</h2>
-      <div class="section-divider" style="margin:1rem auto 0"></div>
-    </div>
-    <div class="process-steps">
-      <div class="process-step reveal">
-        <div class="step-num">01</div>
-        <span class="step-icon">📋</span>
-        <div class="step-title">Free Consultation</div>
-        <p class="step-desc">We assess your energy needs, inspect your site, and provide a detailed proposal with zero obligation.</p>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-16">
+
+      <!-- Card 1 -->
+      <div class="reveal glow-card group p-8 rounded-2xl bg-navy-900 border border-white/5 hover:border-solar-500/30 transition-all duration-300 hover:-translate-y-1">
+        <div class="w-14 h-14 rounded-xl sun-gradient flex items-center justify-center text-navy-950 mb-6 group-hover:scale-110 transition-transform">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12h18M12 3v18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4" /></svg>
+        </div>
+        <h3 class="font-display font-bold text-xl text-white">Solar Panel Installation</h3>
+        <p class="mt-3 text-slate-400 text-sm leading-relaxed">
+          Custom-designed residential and commercial solar arrays sized to your real energy needs — maximizing output, minimizing waste.
+        </p>
       </div>
-      <div class="process-step reveal">
-        <div class="step-num">02</div>
-        <span class="step-icon">📐</span>
-        <div class="step-title">System Design</div>
-        <p class="step-desc">Our engineers design a custom solution optimized for your energy consumption and roof layout.</p>
+
+      <!-- Card 2 -->
+      <div class="reveal glow-card group p-8 rounded-2xl bg-navy-900 border border-white/5 hover:border-solar-500/30 transition-all duration-300 hover:-translate-y-1">
+        <div class="w-14 h-14 rounded-xl sun-gradient flex items-center justify-center text-navy-950 mb-6 group-hover:scale-110 transition-transform">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+        </div>
+        <h3 class="font-display font-bold text-xl text-white">Electrical Wiring &amp; Rewiring</h3>
+        <p class="mt-3 text-slate-400 text-sm leading-relaxed">
+          Safe, code-compliant wiring and rewiring for new buildings and renovations — protecting your property from fire and faults.
+        </p>
       </div>
-      <div class="process-step reveal">
-        <div class="step-num">03</div>
-        <span class="step-icon">🔧</span>
-        <div class="step-title">Professional Install</div>
-        <p class="step-desc">Certified technicians install your system efficiently, cleanly, and to the highest safety standards.</p>
+
+      <!-- Card 3 -->
+      <div class="reveal leaf-glow group p-8 rounded-2xl bg-navy-900 border border-white/5 hover:border-leaf-500/30 transition-all duration-300 hover:-translate-y-1">
+        <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-leaf-400 to-leaf-600 flex items-center justify-center text-navy-950 mb-6 group-hover:scale-110 transition-transform">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2H7a2 2 0 00-2 2v2m5 4h4" /></svg>
+        </div>
+        <h3 class="font-display font-bold text-xl text-white">Inverter &amp; Battery Systems</h3>
+        <p class="mt-3 text-slate-400 text-sm leading-relaxed">
+          Reliable inverter and battery backup setups that switch seamlessly during outages — keeping your power running uninterrupted.
+        </p>
       </div>
-      <div class="process-step reveal">
-        <div class="step-num">04</div>
-        <span class="step-icon">⚡</span>
-        <div class="step-title">Power Up & Monitor</div>
-        <p class="step-desc">We commission, test, and hand over with full monitoring setup. You're generating clean power.</p>
+
+      <!-- Card 4 -->
+      <div class="reveal leaf-glow group p-8 rounded-2xl bg-navy-900 border border-white/5 hover:border-leaf-500/30 transition-all duration-300 hover:-translate-y-1">
+        <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-leaf-400 to-leaf-600 flex items-center justify-center text-navy-950 mb-6 group-hover:scale-110 transition-transform">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg>
+        </div>
+        <h3 class="font-display font-bold text-xl text-white">Maintenance &amp; Repair</h3>
+        <p class="mt-3 text-slate-400 text-sm leading-relaxed">
+          Scheduled servicing and rapid-response repairs for solar, inverter and electrical systems — extending the life of your investment.
+        </p>
       </div>
+
+      <!-- Card 5 -->
+      <div class="reveal glow-card group p-8 rounded-2xl bg-navy-900 border border-white/5 hover:border-solar-500/30 transition-all duration-300 hover:-translate-y-1">
+        <div class="w-14 h-14 rounded-xl sun-gradient flex items-center justify-center text-navy-950 mb-6 group-hover:scale-110 transition-transform">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" /></svg>
+        </div>
+        <h3 class="font-display font-bold text-xl text-white">Energy Consultation</h3>
+        <p class="mt-3 text-slate-400 text-sm leading-relaxed">
+          Expert audits and energy-usage assessments to help you choose the right system size, budget and configuration before you build.
+        </p>
+      </div>
+
+      <!-- Card 6 (CTA card) -->
+      <div class="reveal group p-8 rounded-2xl bg-gradient-to-br from-leaf-600/20 to-navy-900 border border-leaf-500/20 flex flex-col justify-between hover:-translate-y-1 transition-all duration-300">
+        <div>
+          <h3 class="font-display font-bold text-xl text-white">Not sure what you need?</h3>
+          <p class="mt-3 text-slate-300 text-sm leading-relaxed">
+            Tell us about your building and power challenges — our engineers will recommend the right solution for free.
+          </p>
+        </div>
+        <a href="https://wa.me/2348038971851?text=Hello%20Elite%20Solar" target="_blank"
+           class="mt-6 inline-flex items-center justify-center gap-2 sun-gradient text-navy-950 font-display font-semibold text-sm px-5 py-3 rounded-full hover:scale-105 transition-transform duration-300 w-full">
+          Talk to an Engineer
+        </a>
+      </div>
+
     </div>
   </div>
 </section>
 
-<!-- TESTIMONIALS -->
-<section id="testimonials">
-  <div class="section-inner">
-    <div class="reveal">
-      <div class="section-tag">Client Stories</div>
-      <h2 class="section-title">WHAT CLIENTS SAY</h2>
-      <div class="section-divider"></div>
-    </div>
-    <div class="testimonials-grid">
-      <div class="testimonial-card reveal">
-        <div class="stars">★★★★★</div>
-        <p class="testimonial-text">Elite Solar transformed our business. Our electricity bills dropped by 80% within the first month. The team was professional, punctual, and the installation was flawlessly clean.</p>
-        <div class="testimonial-author">
-          <div class="author-avatar">AO</div>
-          <div>
-            <div class="author-name">ADEYEMI OKAFOR</div>
-            <div class="author-role">Business Owner, Lagos</div>
-          </div>
-        </div>
-      </div>
-      <div class="testimonial-card reveal">
-        <div class="stars">★★★★★</div>
-        <p class="testimonial-text">I was skeptical at first, but the Elite team did a thorough audit and designed a system perfectly sized for our factory. We now run 12 hours daily on pure solar power.</p>
-        <div class="testimonial-author">
-          <div class="author-avatar">CN</div>
-          <div>
-            <div class="author-name">CHIOMA NWOSU</div>
-            <div class="author-role">Factory Manager, Port Harcourt</div>
-          </div>
-        </div>
-      </div>
-      <div class="testimonial-card reveal">
-        <div class="stars">★★★★★</div>
-        <p class="testimonial-text">Our estate has been fully off-grid since Elite completed our community solar project. The after-installation support is exceptional — they respond same day, every time.</p>
-        <div class="testimonial-author">
-          <div class="author-avatar">BM</div>
-          <div>
-            <div class="author-name">BABATUNDE MARTINS</div>
-            <div class="author-role">Estate Chairman, Abuja</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== GALLERY — 20 IMAGES ===== -->
-<!--
-  IMAGE PATHS: Put your photos in an "images/gallery/" folder next to this HTML file.
-  Name them: images/gallery/photo-01.jpg  →  images/gallery/photo-20.jpg
--->
-<section id="gallery" style="background:var(--dark-2); padding:6rem 2rem;">
-  <div class="section-inner">
-    <div class="reveal" style="margin-bottom:2.5rem;">
-      <div class="section-tag">Our Work in Pictures</div>
-      <h2 class="section-title">INSTALLATION GALLERY</h2>
-      <div class="section-divider"></div>
-
-      <!-- FILTER BUTTONS -->
-      <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:1rem;" id="galleryFilters">
-        <button onclick="filterGallery('all',this)" class="gal-filter active-filter">All</button>
-        <button onclick="filterGallery('solar',this)" class="gal-filter">Solar</button>
-        <button onclick="filterGallery('electrical',this)" class="gal-filter">Electrical</button>
-        <button onclick="filterGallery('battery',this)" class="gal-filter">Battery</button>
-        <button onclick="filterGallery('industrial',this)" class="gal-filter">Industrial</button>
-      </div>
-    </div>
-
-    <style>
-      .gal-filter {
-        font-family: 'Barlow Condensed', sans-serif;
-        font-size: 0.78rem;
-        font-weight: 700;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-        padding: 0.5rem 1.25rem;
-        border: 1px solid rgba(255,255,255,0.15);
-        background: transparent;
-        color: var(--text-muted);
-        cursor: pointer;
-        transition: all 0.2s;
-      }
-      .gal-filter:hover { border-color: var(--gold); color: var(--gold); }
-      .gal-filter.active-filter { background: var(--gold); color: var(--dark); border-color: var(--gold); }
-    </style>
-
-    <!-- 20-CARD GRID -->
-    <div id="galleryGrid" style="display:grid; grid-template-columns:repeat(4,1fr); gap:4px; margin-top:1.5rem;">
-
-      <!-- CARD 01 -->
-      <div class="gal-item reveal" data-cat="solar"
-           style="position:relative;overflow:hidden;aspect-ratio:1;background:var(--dark-3);cursor:pointer;"
-           onclick="openLightbox('images/fa2b0977-3a62-48a4-b628-93be33358d04.jpeg','Residential Rooftop Solar')">
-        <img src="images/fa2b0977-3a62-48a4-b628-93be33358d04.jpeg" alt="Photo 01"
-             style="width:100%;height:100%;object-fit:cover;transition:transform 0.4s;"
-             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
-        <div style="display:none;width:100%;height:100%;align-items:center;justify-content:center;flex-direction:column;gap:0.4rem;background:var(--dark-3);">
-          <span style="font-size:2rem;">☀️</span>
-          <span style="font-size:0.6rem;color:var(--text-muted);letter-spacing:0.1em;text-align:center;">photo-01.jpg</span>
-        </div>
-        <div class="gal-overlay" style="position:absolute;inset:0;background:rgba(10,13,20,0.75);opacity:0;transition:opacity 0.3s;display:flex;align-items:flex-end;padding:0.75rem;">
-          <span style="font-size:0.68rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);">Solar · 01</span>
-        </div>
-      </div>
-
-      <!-- CARD 02 -->
-      <div class="gal-item reveal" data-cat="electrical"
-           style="position:relative;overflow:hidden;aspect-ratio:1;background:var(--dark-3);cursor:pointer;"
-           onclick="openLightbox('images/1becc81f-72b2-44a3-968b-525e68c73010.jpeg','Electrical Panel Upgrade')">
-        <img src="images/1becc81f-72b2-44a3-968b-525e68c73010.jpeg" alt="Photo 02"
-             style="width:100%;height:100%;object-fit:cover;transition:transform 0.4s;"
-             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
-        <div style="display:none;width:100%;height:100%;align-items:center;justify-content:center;flex-direction:column;gap:0.4rem;background:var(--dark-3);">
-          <span style="font-size:2rem;">⚡</span>
-          <span style="font-size:0.6rem;color:var(--text-muted);letter-spacing:0.1em;text-align:center;">photo-02.jpg</span>
-        </div>
-        <div class="gal-overlay" style="position:absolute;inset:0;background:rgba(10,13,20,0.75);opacity:0;transition:opacity 0.3s;display:flex;align-items:flex-end;padding:0.75rem;">
-          <span style="font-size:0.68rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);">Electrical · 02</span>
-        </div>
-      </div>
-
-      <!-- CARD 03 -->
-      <div class="gal-item reveal" data-cat="battery"
-           style="position:relative;overflow:hidden;aspect-ratio:1;background:var(--dark-3);cursor:pointer;"
-           onclick="openLightbox('images/734d2f16-54b6-4cab-8699-43a1cd2b7095.jpeg','Battery Storage Bank')">
-        <img src="images/734d2f16-54b6-4cab-8699-43a1cd2b7095.jpeg" alt="Photo 03"
-             style="width:100%;height:100%;object-fit:cover;transition:transform 0.4s;"
-             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
-        <div style="display:none;width:100%;height:100%;align-items:center;justify-content:center;flex-direction:column;gap:0.4rem;background:var(--dark-3);">
-          <span style="font-size:2rem;">🔋</span>
-          <span style="font-size:0.6rem;color:var(--text-muted);letter-spacing:0.1em;text-align:center;">photo-03.jpg</span>
-        </div>
-        <div class="gal-overlay" style="position:absolute;inset:0;background:rgba(10,13,20,0.75);opacity:0;transition:opacity 0.3s;display:flex;align-items:flex-end;padding:0.75rem;">
-          <span style="font-size:0.68rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);">Battery · 03</span>
-        </div>
-      </div>
-
-      <!-- CARD 04 -->
-      <div class="gal-item reveal" data-cat="industrial"
-           style="position:relative;overflow:hidden;aspect-ratio:1;background:var(--dark-3);cursor:pointer;"
-           onclick="openLightbox('images/8406818b-af2a-42a5-b22d-c2534ab212c2.jpeg','Industrial Power System')">
-        <img src="images/8406818b-af2a-42a5-b22d-c2534ab212c2.jpeg" alt="Photo 04"
-             style="width:100%;height:100%;object-fit:cover;transition:transform 0.4s;"
-             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
-        <div style="display:none;width:100%;height:100%;align-items:center;justify-content:center;flex-direction:column;gap:0.4rem;background:var(--dark-3);">
-          <span style="font-size:2rem;">🏭</span>
-          <span style="font-size:0.6rem;color:var(--text-muted);letter-spacing:0.1em;text-align:center;">photo-04.jpg</span>
-        </div>
-        <div class="gal-overlay" style="position:absolute;inset:0;background:rgba(10,13,20,0.75);opacity:0;transition:opacity 0.3s;display:flex;align-items:flex-end;padding:0.75rem;">
-          <span style="font-size:0.68rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);">Industrial · 04</span>
-        </div>
-      </div>
-
-      <!-- CARD 05 -->
-      <div class="gal-item reveal" data-cat="solar"
-           style="position:relative;overflow:hidden;aspect-ratio:1;background:var(--dark-3);cursor:pointer;"
-           onclick="openLightbox('images/b5dcaa81-cf6f-4976-8625-c0733f63c595.jpeg','Commercial Solar Array')">
-        <img src="images/b5dcaa81-cf6f-4976-8625-c0733f63c595.jpeg" alt="Photo 05"
-             style="width:100%;height:100%;object-fit:cover;transition:transform 0.4s;"
-             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
-        <div style="display:none;width:100%;height:100%;align-items:center;justify-content:center;flex-direction:column;gap:0.4rem;background:var(--dark-3);">
-          <span style="font-size:2rem;">☀️</span>
-          <span style="font-size:0.6rem;color:var(--text-muted);letter-spacing:0.1em;text-align:center;">photo-05.jpg</span>
-        </div>
-        <div class="gal-overlay" style="position:absolute;inset:0;background:rgba(10,13,20,0.75);opacity:0;transition:opacity 0.3s;display:flex;align-items:flex-end;padding:0.75rem;">
-          <span style="font-size:0.68rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);">Solar · 05</span>
-        </div>
-      </div>
-
-      <!-- CARD 06 -->
-      <div class="gal-item reveal" data-cat="electrical"
-           style="position:relative;overflow:hidden;aspect-ratio:1;background:var(--dark-3);cursor:pointer;"
-           onclick="openLightbox('images/734d2f16-54b6-4cab-8699-43a1cd2b7095.jpeg','Consumer Unit Installation')">
-        <img src="images/734d2f16-54b6-4cab-8699-43a1cd2b7095.jpeg" alt="Photo 06"
-             style="width:100%;height:100%;object-fit:cover;transition:transform 0.4s;"
-             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
-        <div style="display:none;width:100%;height:100%;align-items:center;justify-content:center;flex-direction:column;gap:0.4rem;background:var(--dark-3);">
-          <span style="font-size:2rem;">⚡</span>
-          <span style="font-size:0.6rem;color:var(--text-muted);letter-spacing:0.1em;text-align:center;">photo-06.jpg</span>
-        </div>
-        <div class="gal-overlay" style="position:absolute;inset:0;background:rgba(10,13,20,0.75);opacity:0;transition:opacity 0.3s;display:flex;align-items:flex-end;padding:0.75rem;">
-          <span style="font-size:0.68rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);">Electrical · 06</span>
-        </div>
-      </div>
-
-      <!-- CARD 07 -->
-      <div class="gal-item reveal" data-cat="solar"
-           style="position:relative;overflow:hidden;aspect-ratio:1;background:var(--dark-3);cursor:pointer;"
-           onclick="openLightbox('images/734d2f16-54b6-4cab-8699-43a1cd2b7095 (1).jpeg','Estate Community Solar')">
-        <img src="images/c4909bdb-5ac0-414a-bfc6-dccb3798e599.jpeg" alt="Photo 07"
-             style="width:100%;height:100%;object-fit:cover;transition:transform 0.4s;"
-             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
-        <div style="display:none;width:100%;height:100%;align-items:center;justify-content:center;flex-direction:column;gap:0.4rem;background:var(--dark-3);">
-          <span style="font-size:2rem;">☀️</span>
-          <span style="font-size:0.6rem;color:var(--text-muted);letter-spacing:0.1em;text-align:center;">photo-07.jpg</span>
-        </div>
-        <div class="gal-overlay" style="position:absolute;inset:0;background:rgba(10,13,20,0.75);opacity:0;transition:opacity 0.3s;display:flex;align-items:flex-end;padding:0.75rem;">
-          <span style="font-size:0.68rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);">Solar · 07</span>
-        </div>
-      </div>
-
-      <!-- CARD 08 -->
-      <div class="gal-item reveal" data-cat="battery"
-           style="position:relative;overflow:hidden;aspect-ratio:1;background:var(--dark-3);cursor:pointer;"
-           onclick="openLightbox('images/8406818b-af2a-42a5-b22d-c2534ab212c2.jpeg','Hybrid Inverter Setup')">
-        <img src="images/b5dcaa81-cf6f-4976-8625-c0733f63c595.jpeg" alt="Photo 08"
-             style="width:100%;height:100%;object-fit:cover;transition:transform 0.4s;"
-             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
-        <div style="display:none;width:100%;height:100%;align-items:center;justify-content:center;flex-direction:column;gap:0.4rem;background:var(--dark-3);">
-          <span style="font-size:2rem;">🔋</span>
-          <span style="font-size:0.6rem;color:var(--text-muted);letter-spacing:0.1em;text-align:center;">photo-08.jpg</span>
-        </div>
-        <div class="gal-overlay" style="position:absolute;inset:0;background:rgba(10,13,20,0.75);opacity:0;transition:opacity 0.3s;display:flex;align-items:flex-end;padding:0.75rem;">
-          <span style="font-size:0.68rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);">Battery · 08</span>
-        </div>
-      </div>
-
-      <!-- CARD 09 -->
-      <div class="gal-item reveal" data-cat="industrial"
-           style="position:relative;overflow:hidden;aspect-ratio:1;background:var(--dark-3);cursor:pointer;"
-           onclick="openLightbox('images/fa2b0977-3a62-48a4-b628-93be33358d04.jpeg','Warehouse Power Distribution')">
-        <img src="images/fa2b0977-3a62-48a4-b628-93be33358d04.jpeg" alt="Photo 09"
-             style="width:100%;height:100%;object-fit:cover;transition:transform 0.4s;"
-             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
-        <div style="display:none;width:100%;height:100%;align-items:center;justify-content:center;flex-direction:column;gap:0.4rem;background:var(--dark-3);">
-          <span style="font-size:2rem;">🏭</span>
-          <span style="font-size:0.6rem;color:var(--text-muted);letter-spacing:0.1em;text-align:center;">photo-09.jpg</span>
-        </div>
-        <div class="gal-overlay" style="position:absolute;inset:0;background:rgba(10,13,20,0.75);opacity:0;transition:opacity 0.3s;display:flex;align-items:flex-end;padding:0.75rem;">
-          <span style="font-size:0.68rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);">Industrial · 09</span>
-        </div>
-      </div>
-
-      <!-- CARD 10 -->
-      <div class="gal-item reveal" data-cat="solar"
-           style="position:relative;overflow:hidden;aspect-ratio:1;background:var(--dark-3);cursor:pointer;"
-           onclick="openLightbox('images/gallery/photo-10.jpg','Hospital Solar Project')">
-        <img src="images/f96f2b44-dfc5-4a17-8374-bb77cbc42988.jpeg" alt="Photo 10"
-             style="width:100%;height:100%;object-fit:cover;transition:transform 0.4s;"
-             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
-        <div style="display:none;width:100%;height:100%;align-items:center;justify-content:center;flex-direction:column;gap:0.4rem;background:var(--dark-3);">
-          <span style="font-size:2rem;">☀️</span>
-          <span style="font-size:0.6rem;color:var(--text-muted);letter-spacing:0.1em;text-align:center;">photo-10.jpg</span>
-        </div>
-        <div class="gal-overlay" style="position:absolute;inset:0;background:rgba(10,13,20,0.75);opacity:0;transition:opacity 0.3s;display:flex;align-items:flex-end;padding:0.75rem;">
-          <span style="font-size:0.68rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);">Solar · 10</span>
-        </div>
-      </div>
-
-      <!-- CARD 11 -->
-      <div class="gal-item reveal" data-cat="electrical"
-           style="position:relative;overflow:hidden;aspect-ratio:1;background:var(--dark-3);cursor:pointer;"
-           onclick="openLightbox('images/gallery/photo-11.jpg','Commercial Rewiring')">
-        <img src="images/d9966442-9de4-4d87-977e-25d0dc81535b.jpeg" alt="Photo 11"
-             style="width:100%;height:100%;object-fit:cover;transition:transform 0.4s;"
-             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
-        <div style="display:none;width:100%;height:100%;align-items:center;justify-content:center;flex-direction:column;gap:0.4rem;background:var(--dark-3);">
-          <span style="font-size:2rem;">⚡</span>
-          <span style="font-size:0.6rem;color:var(--text-muted);letter-spacing:0.1em;text-align:center;">photo-11.jpg</span>
-        </div>
-        <div class="gal-overlay" style="position:absolute;inset:0;background:rgba(10,13,20,0.75);opacity:0;transition:opacity 0.3s;display:flex;align-items:flex-end;padding:0.75rem;">
-          <span style="font-size:0.68rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);">Electrical · 11</span>
-        </div>
-      </div>
-
-      <!-- CARD 12 -->
-      <div class="gal-item reveal" data-cat="solar"
-           style="position:relative;overflow:hidden;aspect-ratio:1;background:var(--dark-3);cursor:pointer;"
-           onclick="openLightbox('images/gallery/photo-12.jpg','School Solar Grid')">
-        <img src="images/c4909bdb-5ac0-414a-bfc6-dccb3798e599.jpeg" alt="Photo 12"
-             style="width:100%;height:100%;object-fit:cover;transition:transform 0.4s;"
-             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
-        <div style="display:none;width:100%;height:100%;align-items:center;justify-content:center;flex-direction:column;gap:0.4rem;background:var(--dark-3);">
-          <span style="font-size:2rem;">☀️</span>
-          <span style="font-size:0.6rem;color:var(--text-muted);letter-spacing:0.1em;text-align:center;">photo-12.jpg</span>
-        </div>
-        <div class="gal-overlay" style="position:absolute;inset:0;background:rgba(10,13,20,0.75);opacity:0;transition:opacity 0.3s;display:flex;align-items:flex-end;padding:0.75rem;">
-          <span style="font-size:0.68rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);">Solar · 12</span>
-        </div>
-      </div>
-
-      <!-- CARD 13 -->
-      <div class="gal-item reveal" data-cat="battery"
-           style="position:relative;overflow:hidden;aspect-ratio:1;background:var(--dark-3);cursor:pointer;"
-           onclick="openLightbox('images/gallery/photo-13.jpg','Off-Grid Battery System')">
-        <img src="images/b5dcaa81-cf6f-4976-8625-c0733f63c595.jpeg" alt="Photo 13"
-             style="width:100%;height:100%;object-fit:cover;transition:transform 0.4s;"
-             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
-        <div style="display:none;width:100%;height:100%;align-items:center;justify-content:center;flex-direction:column;gap:0.4rem;background:var(--dark-3);">
-          <span style="font-size:2rem;">🔋</span>
-          <span style="font-size:0.6rem;color:var(--text-muted);letter-spacing:0.1em;text-align:center;">photo-13.jpg</span>
-        </div>
-        <div class="gal-overlay" style="position:absolute;inset:0;background:rgba(10,13,20,0.75);opacity:0;transition:opacity 0.3s;display:flex;align-items:flex-end;padding:0.75rem;">
-          <span style="font-size:0.68rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);">Battery · 13</span>
-        </div>
-      </div>
-
-      <!-- CARD 14 -->
-      <div class="gal-item reveal" data-cat="industrial"
-           style="position:relative;overflow:hidden;aspect-ratio:1;background:var(--dark-3);cursor:pointer;"
-           onclick="openLightbox('images/gallery/photo-14.jpg','Factory Electrical Install')">
-        <img src="images/9b399bb5-4fe8-4a3e-8ad0-d5ed431e7a43.jpeg" alt="Photo 14"
-             style="width:100%;height:100%;object-fit:cover;transition:transform 0.4s;"
-             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
-        <div style="display:none;width:100%;height:100%;align-items:center;justify-content:center;flex-direction:column;gap:0.4rem;background:var(--dark-3);">
-          <span style="font-size:2rem;">🏭</span>
-          <span style="font-size:0.6rem;color:var(--text-muted);letter-spacing:0.1em;text-align:center;">photo-14.jpg</span>
-        </div>
-        <div class="gal-overlay" style="position:absolute;inset:0;background:rgba(10,13,20,0.75);opacity:0;transition:opacity 0.3s;display:flex;align-items:flex-end;padding:0.75rem;">
-          <span style="font-size:0.68rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);">Industrial · 14</span>
-        </div>
-      </div>
-
-      <!-- CARD 15 -->
-      <div class="gal-item reveal" data-cat="solar"
-           style="position:relative;overflow:hidden;aspect-ratio:1;background:var(--dark-3);cursor:pointer;"
-           onclick="openLightbox('images/gallery/photo-15.jpg','Inverter Room Setup')">
-        <img src="images/8406818b-af2a-42a5-b22d-c2534ab212c2.jpeg" alt="Photo 15"
-             style="width:100%;height:100%;object-fit:cover;transition:transform 0.4s;"
-             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
-        <div style="display:none;width:100%;height:100%;align-items:center;justify-content:center;flex-direction:column;gap:0.4rem;background:var(--dark-3);">
-          <span style="font-size:2rem;">☀️</span>
-          <span style="font-size:0.6rem;color:var(--text-muted);letter-spacing:0.1em;text-align:center;">photo-15.jpg</span>
-        </div>
-        <div class="gal-overlay" style="position:absolute;inset:0;background:rgba(10,13,20,0.75);opacity:0;transition:opacity 0.3s;display:flex;align-items:flex-end;padding:0.75rem;">
-          <span style="font-size:0.68rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);">Solar · 15</span>
-        </div>
-      </div>
-
-      <!-- CARD 16 -->
-      <div class="gal-item reveal" data-cat="electrical"
-           style="position:relative;overflow:hidden;aspect-ratio:1;background:var(--dark-3);cursor:pointer;"
-           onclick="openLightbox('images/gallery/photo-16.jpg','Outdoor Lighting Grid')">
-        <img src="images/734d2f16-54b6-4cab-8699-43a1cd2b7095.jpeg" alt="Photo 16"
-             style="width:100%;height:100%;object-fit:cover;transition:transform 0.4s;"
-             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
-        <div style="display:none;width:100%;height:100%;align-items:center;justify-content:center;flex-direction:column;gap:0.4rem;background:var(--dark-3);">
-          <span style="font-size:2rem;">⚡</span>
-          <span style="font-size:0.6rem;color:var(--text-muted);letter-spacing:0.1em;text-align:center;">photo-16.jpg</span>
-        </div>
-        <div class="gal-overlay" style="position:absolute;inset:0;background:rgba(10,13,20,0.75);opacity:0;transition:opacity 0.3s;display:flex;align-items:flex-end;padding:0.75rem;">
-          <span style="font-size:0.68rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);">Electrical · 16</span>
-        </div>
-      </div>
-
-      <!-- CARD 17 -->
-      <div class="gal-item reveal" data-cat="solar"
-           style="position:relative;overflow:hidden;aspect-ratio:1;background:var(--dark-3);cursor:pointer;"
-           onclick="openLightbox('images/gallery/photo-17.jpg','Church Solar Installation')">
-        <img src="images/734d2f16-54b6-4cab-8699-43a1cd2b7095 (1).jpeg" alt="Photo 17"
-             style="width:100%;height:100%;object-fit:cover;transition:transform 0.4s;"
-             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
-        <div style="display:none;width:100%;height:100%;align-items:center;justify-content:center;flex-direction:column;gap:0.4rem;background:var(--dark-3);">
-          <span style="font-size:2rem;">☀️</span>
-          <span style="font-size:0.6rem;color:var(--text-muted);letter-spacing:0.1em;text-align:center;">photo-17.jpg</span>
-        </div>
-        <div class="gal-overlay" style="position:absolute;inset:0;background:rgba(10,13,20,0.75);opacity:0;transition:opacity 0.3s;display:flex;align-items:flex-end;padding:0.75rem;">
-          <span style="font-size:0.68rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);">Solar · 17</span>
-        </div>
-      </div>
-
-      <!-- CARD 18 -->
-      <div class="gal-item reveal" data-cat="battery"
-           style="position:relative;overflow:hidden;aspect-ratio:1;background:var(--dark-3);cursor:pointer;"
-           onclick="openLightbox('images/gallery/photo-18.jpg','Telecom Tower Battery')">
-        <img src="images/73164e5f-f499-458b-98d2-3ba230f538af.jpeg" alt="Photo 18"
-             style="width:100%;height:100%;object-fit:cover;transition:transform 0.4s;"
-             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
-        <div style="display:none;width:100%;height:100%;align-items:center;justify-content:center;flex-direction:column;gap:0.4rem;background:var(--dark-3);">
-          <span style="font-size:2rem;">🔋</span>
-          <span style="font-size:0.6rem;color:var(--text-muted);letter-spacing:0.1em;text-align:center;">photo-18.jpg</span>
-        </div>
-        <div class="gal-overlay" style="position:absolute;inset:0;background:rgba(10,13,20,0.75);opacity:0;transition:opacity 0.3s;display:flex;align-items:flex-end;padding:0.75rem;">
-          <span style="font-size:0.68rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);">Battery · 18</span>
-        </div>
-      </div>
-
-      <!-- CARD 19 -->
-      <div class="gal-item reveal" data-cat="industrial"
-           style="position:relative;overflow:hidden;aspect-ratio:1;background:var(--dark-3);cursor:pointer;"
-           onclick="openLightbox('images/gallery/photo-19.jpg','Industrial Cabling Project')">
-        <img src="images/734d2f16-54b6-4cab-8699-43a1cd2b7095 (1).jpeg" alt="Photo 19"
-             style="width:100%;height:100%;object-fit:cover;transition:transform 0.4s;"
-             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
-        <div style="display:none;width:100%;height:100%;align-items:center;justify-content:center;flex-direction:column;gap:0.4rem;background:var(--dark-3);">
-          <span style="font-size:2rem;">🏭</span>
-          <span style="font-size:0.6rem;color:var(--text-muted);letter-spacing:0.1em;text-align:center;">photo-19.jpg</span>
-        </div>
-        <div class="gal-overlay" style="position:absolute;inset:0;background:rgba(10,13,20,0.75);opacity:0;transition:opacity 0.3s;display:flex;align-items:flex-end;padding:0.75rem;">
-          <span style="font-size:0.68rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);">Industrial · 19</span>
-        </div>
-      </div>
-
-      <!-- CARD 20 -->
-      <div class="gal-item reveal" data-cat="solar"
-           style="position:relative;overflow:hidden;aspect-ratio:1;background:var(--dark-3);cursor:pointer;"
-           onclick="openLightbox('images/gallery/photo-20.jpg','Government Solar Contract')">
-        <img src="images/9b399bb5-4fe8-4a3e-8ad0-d5ed431e7a43.jpeg" alt="Photo 20"
-             style="width:100%;height:100%;object-fit:cover;transition:transform 0.4s;"
-             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
-        <div style="display:none;width:100%;height:100%;align-items:center;justify-content:center;flex-direction:column;gap:0.4rem;background:var(--dark-3);">
-          <span style="font-size:2rem;">☀️</span>
-          <span style="font-size:0.6rem;color:var(--text-muted);letter-spacing:0.1em;text-align:center;">photo-20.jpg</span>
-        </div>
-        <div class="gal-overlay" style="position:absolute;inset:0;background:rgba(10,13,20,0.75);opacity:0;transition:opacity 0.3s;display:flex;align-items:flex-end;padding:0.75rem;">
-          <span style="font-size:0.68rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);">Solar · 20</span>
-        </div>
-      </div>
-
-    </div><!-- end galleryGrid -->
-  </div>
-</section>
-
-<!-- LIGHTBOX -->
-<div id="lightbox" onclick="closeLightbox()"
-     style="position:fixed;inset:0;background:rgba(0,0,0,0.94);z-index:9000;align-items:center;justify-content:center;flex-direction:column;gap:1rem;">
-  <button onclick="closeLightbox();event.stopPropagation();"
-          style="position:absolute;top:1.5rem;right:1.5rem;background:var(--gold);color:var(--dark);border:none;width:44px;height:44px;font-size:1.3rem;cursor:pointer;font-weight:700;">✕</button>
-  <img id="lightboxImg" src="" alt="" style="max-width:90vw;max-height:80vh;object-fit:contain;border:2px solid rgba(245,166,35,0.3);">
-  <div id="lightboxCaption" style="font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);"></div>
-</div>
-
-<!-- CTA BANNER -->
-<section id="cta">
-  <div class="section-inner">
-    <div class="reveal">
-      <div class="cta-title">READY TO GO <span class="gold">SOLAR?</span></div>
-      <p class="cta-sub">Join 500+ satisfied clients across Nigeria who have cut their electricity costs and freed themselves from grid dependency.</p>
-      <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap">
-        <a href="#contact" class="btn-primary" style="font-size:1rem; padding:1rem 2.5rem">⚡ Get Your Free Quote Today</a>
-        <a href="tel:+2348000000000" class="btn-secondary" style="font-size:1rem; padding:1rem 2.5rem">📞 Call Us Now</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section id="contact">
-  <div class="section-inner">
-    <div class="contact-grid">
+<!-- ===================== PROJECTS / GALLERY ===================== -->
+<section id="projects" class="relative py-24 lg:py-32 bg-navy-900 overflow-hidden">
+  <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[40rem] h-[20rem] bg-solar-500/5 rounded-full blur-[120px]"></div>
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6 reveal">
       <div>
-        <div class="reveal">
-          <div class="section-tag">Get In Touch</div>
-          <h2 class="section-title">LET'S TALK POWER</h2>
-          <div class="section-divider"></div>
-          <p style="color:var(--text-muted); font-size:0.92rem; line-height:1.75; margin-bottom:2rem">Whether you're ready to install, just exploring options, or need emergency electrical support — our team is here and ready to help.</p>
-        </div>
+        <span class="text-leaf-400 text-xs font-bold uppercase tracking-[0.3em]">Field Work</span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-white mt-4">Recent Projects</h2>
+      </div>
+      <p class="max-w-md text-slate-400 text-sm sm:text-base">
+        A look at recent solar and electrical installations completed by the Elite Solar team across Jos and surrounding areas.
+      </p>
+    </div>
 
-        <div class="contact-info reveal">
-          <div class="contact-item">
-            <div class="contact-icon">📍</div>
-            <div>
-              <div class="contact-label">Our Office</div>
-              <div class="contact-value">14 Solar Way, Lekki Phase 1,<br>Lagos, Nigeria</div>
-            </div>
-          </div>
-          <div class="contact-item">
-            <div class="contact-icon">📞</div>
-            <div>
-              <div class="contact-label">Call Us</div>
-              <div class="contact-value">+234 800 000 0000<br>+234 900 000 0000</div>
-            </div>
-          </div>
-          <div class="contact-item">
-            <div class="contact-icon">✉️</div>
-            <div>
-              <div class="contact-label">Email</div>
-              <div class="contact-value">info@elitesolarng.com<br>support@elitesolarng.com</div>
-            </div>
-          </div>
-          <div class="contact-item">
-            <div class="contact-icon">🕐</div>
-            <div>
-              <div class="contact-label">Working Hours</div>
-              <div class="contact-value">Mon – Fri: 8:00 AM – 6:00 PM<br>Sat: 9:00 AM – 3:00 PM</div>
-            </div>
-          </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-14">
+
+      <div class="reveal group relative rounded-2xl overflow-hidden border border-white/5 aspect-[4/5]">
+        <img src="images/1becc81f-72b2-44a3-968b-525e68c73010 (1).jpeg" alt="Residential rooftop solar installation" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+        <div class="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/10 to-transparent opacity-80 group-hover:opacity-95 transition-opacity"></div>
+        <div class="absolute bottom-0 p-6">
+          <p class="text-xs text-leaf-400 uppercase tracking-widest font-semibold">Residential</p>
+          <h3 class="font-display font-bold text-lg text-white mt-1">Rooftop Solar Array — Kangan Sarki</h3>
         </div>
       </div>
 
-      <div class="reveal-right">
-        <form class="contact-form" id="contactForm" onsubmit="handleSubmit(event)">
-          <div class="form-row">
-            <div class="form-group">
-              <label class="form-label">First Name</label>
-              <input type="text" class="form-input" placeholder="John" required>
+      <div class="reveal group relative rounded-2xl overflow-hidden border border-white/5 aspect-[4/5]">
+        <img src="images/9b399bb5-4fe8-4a3e-8ad0-d5ed431e7a43.jpeg" alt="Commercial electrical and solar installation" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+        <div class="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/10 to-transparent opacity-80 group-hover:opacity-95 transition-opacity"></div>
+        <div class="absolute bottom-0 p-6">
+          <p class="text-xs text-solar-500 uppercase tracking-widest font-semibold">Commercial</p>
+          <h3 class="font-display font-bold text-lg text-white mt-1">Office Complex Power Upgrade</h3>
+        </div>
+      </div>
+
+      <div class="reveal group relative rounded-2xl overflow-hidden border border-white/5 aspect-[4/5]">
+        <img src="images/2449e101-486c-4931-b9a7-95c2cd216b65 (1).jpeg" alt="Inverter and battery system installation" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+        <div class="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/10 to-transparent opacity-80 group-hover:opacity-95 transition-opacity"></div>
+        <div class="absolute bottom-0 p-6">
+          <p class="text-xs text-leaf-400 uppercase tracking-widest font-semibold">Backup Power</p>
+          <h3 class="font-display font-bold text-lg text-white mt-1">Inverter &amp; Battery Bank Setup</h3>
+        </div>
+      </div>
+
+      <div class="reveal group relative rounded-2xl overflow-hidden border border-white/5 aspect-[4/5]">
+        <img src="images/4adca01a-f004-41a8-b927-51397c18945d.jpeg" alt="Solar farm field installation" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+        <div class="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/10 to-transparent opacity-80 group-hover:opacity-95 transition-opacity"></div>
+        <div class="absolute bottom-0 p-6">
+          <p class="text-xs text-solar-500 uppercase tracking-widest font-semibold">Commercial</p>
+          <h3 class="font-display font-bold text-lg text-white mt-1">Ground-Mount Solar Farm</h3>
+        </div>
+      </div>
+
+      <div class="reveal group relative rounded-2xl overflow-hidden border border-white/5 aspect-[4/5]">
+        <img src="images/734d2f16-54b6-4cab-8699-43a1cd2b7095.jpeg" alt="Electrical panel wiring installation" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+        <div class="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/10 to-transparent opacity-80 group-hover:opacity-95 transition-opacity"></div>
+        <div class="absolute bottom-0 p-6">
+          <p class="text-xs text-leaf-400 uppercase tracking-widest font-semibold">Electrical</p>
+          <h3 class="font-display font-bold text-lg text-white mt-1">Distribution Board Rewiring</h3>
+        </div>
+      </div>
+
+      <div class="reveal group relative rounded-2xl overflow-hidden border border-white/5 aspect-[4/5]">
+        <img src="images/d9966442-9de4-4d87-977e-25d0dc81535b.jpeg" alt="Solar street light installation" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+        <div class="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/10 to-transparent opacity-80 group-hover:opacity-95 transition-opacity"></div>
+        <div class="absolute bottom-0 p-6">
+          <p class="text-xs text-solar-500 uppercase tracking-widest font-semibold">Public Lighting</p>
+          <h3 class="font-display font-bold text-lg text-white mt-1">Solar Street Light Project</h3>
+        </div>
+      </div>
+
+      <div class="reveal group relative rounded-2xl overflow-hidden border border-white/5 aspect-[4/5]">
+        <img src="images/fa2b0977-3a62-48a4-b628-93be33358d04.jpeg" alt="Generator to solar hybrid switch installation" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+        <div class="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/10 to-transparent opacity-80 group-hover:opacity-95 transition-opacity"></div>
+        <div class="absolute bottom-0 p-6">
+          <p class="text-xs text-leaf-400 uppercase tracking-widest font-semibold">Hybrid Power</p>
+          <h3 class="font-display font-bold text-lg text-white mt-1">Generator-Solar Hybrid Switch</h3>
+        </div>
+      </div>
+
+      <div class="reveal group relative rounded-2xl overflow-hidden border border-white/5 aspect-[4/5]">
+        <img src="images/b5dcaa81-cf6f-4976-8625-c0733f63c595.jpeg" alt="School solar power installation" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+        <div class="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/10 to-transparent opacity-80 group-hover:opacity-95 transition-opacity"></div>
+        <div class="absolute bottom-0 p-6">
+          <p class="text-xs text-solar-500 uppercase tracking-widest font-semibold">Institutional</p>
+          <h3 class="font-display font-bold text-lg text-white mt-1">School Campus Solar Supply</h3>
+        </div>
+      </div>
+
+      <div class="reveal group relative rounded-2xl overflow-hidden border border-white/5 aspect-[4/5]">
+        <img src="images/73164e5f-f499-458b-98d2-3ba230f538af.jpeg" alt="Solar panel maintenance and cleaning" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+        <div class="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/10 to-transparent opacity-80 group-hover:opacity-95 transition-opacity"></div>
+        <div class="absolute bottom-0 p-6">
+          <p class="text-xs text-leaf-400 uppercase tracking-widest font-semibold">Maintenance</p>
+          <h3 class="font-display font-bold text-lg text-white mt-1">Routine Panel Servicing</h3>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================== WHY CHOOSE US ===================== -->
+<section id="why-us" class="relative py-24 lg:py-32 bg-navy-950 grid-pattern overflow-hidden">
+  <div class="absolute top-1/2 -translate-y-1/2 right-0 w-96 h-96 bg-leaf-500/5 rounded-full blur-[120px]"></div>
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="text-center max-w-2xl mx-auto reveal">
+      <span class="text-solar-500 text-xs font-bold uppercase tracking-[0.3em]">The Elite Difference</span>
+      <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-white mt-4">Why Choose Elite Solar</h2>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-5 mt-16">
+
+      <div class="reveal p-6 rounded-2xl bg-navy-900 border border-white/5 hover:border-solar-500/30 transition-colors text-center sm:text-left">
+        <div class="w-12 h-12 rounded-xl bg-solar-500/10 flex items-center justify-center text-solar-500 mb-4 mx-auto sm:mx-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422A12.083 12.083 0 0118 20.5L12 17l-6-3.5a12.083 12.083 0 016.16-7.422L12 14z" /></svg>
+        </div>
+        <h3 class="font-display font-bold text-white text-base">Experienced Engineers</h3>
+        <p class="mt-2 text-slate-400 text-sm leading-relaxed">Certified professionals with a decade of hands-on field experience.</p>
+      </div>
+
+      <div class="reveal p-6 rounded-2xl bg-navy-900 border border-white/5 hover:border-leaf-500/30 transition-colors text-center sm:text-left">
+        <div class="w-12 h-12 rounded-xl bg-leaf-500/10 flex items-center justify-center text-leaf-500 mb-4 mx-auto sm:mx-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+        </div>
+        <h3 class="font-display font-bold text-white text-base">Reliable Installations</h3>
+        <p class="mt-2 text-slate-400 text-sm leading-relaxed">Every system is rigorously tested before handover for guaranteed performance.</p>
+      </div>
+
+      <div class="reveal p-6 rounded-2xl bg-navy-900 border border-white/5 hover:border-solar-500/30 transition-colors text-center sm:text-left">
+        <div class="w-12 h-12 rounded-xl bg-solar-500/10 flex items-center justify-center text-solar-500 mb-4 mx-auto sm:mx-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-9c-1.11 0-2.08.402-2.599 1" /></svg>
+        </div>
+        <h3 class="font-display font-bold text-white text-base">Affordable Pricing</h3>
+        <p class="mt-2 text-slate-400 text-sm leading-relaxed">Transparent quotes and flexible packages that fit a range of budgets.</p>
+      </div>
+
+      <div class="reveal p-6 rounded-2xl bg-navy-900 border border-white/5 hover:border-leaf-500/30 transition-colors text-center sm:text-left">
+        <div class="w-12 h-12 rounded-xl bg-leaf-500/10 flex items-center justify-center text-leaf-500 mb-4 mx-auto sm:mx-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z" /></svg>
+        </div>
+        <h3 class="font-display font-bold text-white text-base">Warranty &amp; Support</h3>
+        <p class="mt-2 text-slate-400 text-sm leading-relaxed">All installations are backed by warranty and ongoing maintenance support.</p>
+      </div>
+
+      <div class="reveal p-6 rounded-2xl bg-navy-900 border border-white/5 hover:border-solar-500/30 transition-colors text-center sm:text-left">
+        <div class="w-12 h-12 rounded-xl bg-solar-500/10 flex items-center justify-center text-solar-500 mb-4 mx-auto sm:mx-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+        </div>
+        <h3 class="font-display font-bold text-white text-base">Fast Delivery</h3>
+        <p class="mt-2 text-slate-400 text-sm leading-relaxed">Efficient project timelines that get your power running without delay.</p>
+      </div>
+
+    </div>
+
+    <!-- Team / equipment showcase strip -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-16">
+      <div class="reveal rounded-2xl overflow-hidden border border-white/5 aspect-square group">
+        <img src="images/2449e101-486c-4931-b9a7-95c2cd216b65 (1).jpeg" alt="Elite Solar engineer installing panels" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+      </div>
+      <div class="reveal rounded-2xl overflow-hidden border border-white/5 aspect-square group">
+        <img src="images/734d2f16-54b6-4cab-8699-43a1cd2b7095.jpeg" alt="Elite Solar electrical wiring work" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+      </div>
+      <div class="reveal rounded-2xl overflow-hidden border border-white/5 aspect-square group">
+        <img src="images/734d2f16-54b6-4cab-8699-43a1cd2b7095.jpeg" alt="Elite Solar inverter setup close-up" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+      </div>
+      <div class="reveal rounded-2xl overflow-hidden border border-white/5 aspect-square group">
+        <img src="images/d9966442-9de4-4d87-977e-25d0dc81535b.jpeg" alt="Elite Solar team on site" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+      </div>
+    </div>
+  </div>
+</section>
+<section id="contact" class="relative py-24 lg:py-32 bg-navy-900 overflow-hidden">
+  <div class="absolute -top-20 left-1/4 w-96 h-96 bg-solar-500/5 rounded-full blur-[120px]"></div>
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="text-center max-w-2xl mx-auto reveal">
+      <span class="text-leaf-400 text-xs font-bold uppercase tracking-[0.3em]">Get In Touch</span>
+      <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-white mt-4">Let's Power Your Project</h2>
+      <p class="mt-4 text-slate-400 text-base sm:text-lg">
+        Reach out for a free consultation — our team in Jos is ready to help you go solar.
+      </p>
+    </div>
+
+    <div class="grid lg:grid-cols-5 gap-8 mt-16">
+
+      <!-- Contact info -->
+      <div class="reveal lg:col-span-2 space-y-6">
+        <div class="p-6 rounded-2xl bg-navy-800 border border-white/5">
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-leaf-500/10 flex items-center justify-center text-leaf-500 shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
             </div>
-            <div class="form-group">
-              <label class="form-label">Last Name</label>
-              <input type="text" class="form-input" placeholder="Doe" required>
+            <div>
+              <p class="text-white font-semibold">Phone / WhatsApp</p>
+              <a href="tel:08038971851" class="text-slate-400 text-sm hover:text-leaf-400 transition-colors">0803 897 1851</a>
             </div>
           </div>
-          <div class="form-row">
-            <div class="form-group">
-              <label class="form-label">Email</label>
-              <input type="email" class="form-input" placeholder="john@company.com" required>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-navy-800 border border-white/5">
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-solar-500/10 flex items-center justify-center text-solar-500 shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
             </div>
-            <div class="form-group">
-              <label class="form-label">Phone</label>
-              <input type="tel" class="form-input" placeholder="+234 ...">
+            <div>
+              <p class="text-white font-semibold">Location</p>
+              <p class="text-slate-400 text-sm">Dadin Kowa, Kangan Sarki, Jos, Plateau State, Nigeria</p>
             </div>
           </div>
-          <div class="form-group">
-            <label class="form-label">Service Interested In</label>
-            <select class="form-select form-input">
-              <option value="">Select a service...</option>
-              <option>Solar Panel Installation</option>
-              <option>Battery Storage System</option>
-              <option>Electrical Installation</option>
-              <option>Industrial Power Systems</option>
-              <option>Maintenance & Repair</option>
-              <option>Energy Audit & Consulting</option>
-            </select>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-gradient-to-br from-leaf-600/30 to-navy-800 border border-leaf-500/20">
+          <h3 class="font-display font-bold text-white text-lg">Prefer to chat instantly?</h3>
+          <p class="text-slate-300 text-sm mt-2 leading-relaxed">Skip the form — message our team directly on WhatsApp for the fastest response.</p>
+          <a href="https://wa.me/2348038971851?text=Hello%20Elite%20Solar" target="_blank"
+             class="mt-5 inline-flex items-center gap-2 bg-leaf-500 hover:bg-leaf-600 text-navy-950 font-display font-semibold text-sm px-6 py-3 rounded-full transition-colors w-full sm:w-auto justify-center">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M17.6 6.32A8.86 8.86 0 0 0 12.05 4a8.94 8.94 0 0 0-7.74 13.4L3 21l3.7-1.28a8.9 8.9 0 0 0 4.32 1.1h.01a8.94 8.94 0 0 0 7.73-13.4 8.9 8.9 0 0 0-1.16-1.1zm-5.55 13.7a7.4 7.4 0 0 1-3.78-1.03l-.27-.16-2.81.97.94-2.74-.18-.28a7.43 7.43 0 0 1 11.6-9.04 7.4 7.4 0 0 1 2.17 5.26 7.46 7.46 0 0 1-7.67 7.02zm4.07-5.56c-.22-.11-1.32-.65-1.52-.72-.2-.08-.35-.11-.5.11-.15.22-.57.72-.7.87-.13.15-.26.16-.48.05-.22-.1-.93-.34-1.78-1.1-.66-.59-1.1-1.31-1.23-1.53-.13-.22-.01-.34.1-.46.11-.11.25-.29.37-.43.12-.15.16-.25.24-.41.08-.16.04-.31-.04-.43-.08-.11-.41-.99-.56-1.36-.15-.36-.3-.31-.42-.32-.11 0-.24-.01-.37-.01-.13 0-.34.05-.52.25-.18.2-.69.67-.69 1.63 0 .96.7 1.89.8 2.02.1.13 1.36 2.08 3.32 2.83 1.96.75 1.96.5 2.31.47.35-.03 1.13-.46 1.29-.91.16-.45.16-.83.11-.91-.05-.08-.18-.13-.4-.24z"/></svg>
+            Message on WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <!-- Contact form -->
+      <div class="reveal lg:col-span-3">
+        <form id="contact-form" class="p-8 rounded-2xl bg-navy-800 border border-white/5 space-y-5">
+          <div>
+            <label for="name" class="block text-sm font-medium text-slate-300 mb-2">Full Name</label>
+            <input type="text" id="name" name="name" required placeholder="e.g. John Bala"
+              class="w-full bg-navy-900 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-solar-500/50 focus:border-solar-500/50 transition-colors">
           </div>
-          <div class="form-group">
-            <label class="form-label">Property Type</label>
-            <select class="form-select form-input">
-              <option value="">Select type...</option>
-              <option>Residential Home</option>
-              <option>Commercial Building</option>
-              <option>Industrial Facility</option>
-              <option>Estate / Community</option>
-              <option>Government / Institutional</option>
-            </select>
+          <div>
+            <label for="email" class="block text-sm font-medium text-slate-300 mb-2">Email Address</label>
+            <input type="email" id="email" name="email" required placeholder="you@example.com"
+              class="w-full bg-navy-900 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-solar-500/50 focus:border-solar-500/50 transition-colors">
           </div>
-          <div class="form-group">
-            <label class="form-label">Message</label>
-            <textarea class="form-textarea" placeholder="Tell us about your project and energy needs..."></textarea>
+          <div>
+            <label for="message" class="block text-sm font-medium text-slate-300 mb-2">Message</label>
+            <textarea id="message" name="message" rows="5" required placeholder="Tell us about your project..."
+              class="w-full bg-navy-900 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-solar-500/50 focus:border-solar-500/50 transition-colors resize-none"></textarea>
           </div>
-          <button type="submit" class="form-submit">⚡ Send Message</button>
-          <div class="form-success" id="formSuccess">
-            ✓ Thank you! We'll reach out within 24 hours.
-          </div>
+          <button type="submit"
+            class="w-full sun-gradient text-navy-950 font-display font-semibold text-base px-6 py-4 rounded-xl hover:scale-[1.02] hover:shadow-xl hover:shadow-solar-500/20 transition-all duration-300">
+            Send Message
+          </button>
+          <p id="form-success" class="hidden text-leaf-400 text-sm text-center font-medium pt-1">
+            Thanks! We'll get back to you shortly. For faster response, message us on WhatsApp.
+          </p>
         </form>
       </div>
+
     </div>
   </div>
 </section>
 
-<!-- FOOTER -->
-<footer>
-  <div class="footer-inner">
-    <div class="footer-top">
-      <div class="footer-brand">
-        <div class="logo-text" style="font-size:1.4rem">ELITE <span style="color:var(--gold)">SOLAR</span> & ELECTRICALS</div>
-        <p>Power Beyond Limits. Delivering premium solar and electrical installations across Nigeria since 2012. Your energy independence is our mission.</p>
-        <div style="display:flex; gap:0.75rem; margin-top:1.25rem">
-          <a href="#" style="width:36px;height:36px;background:var(--slate);display:flex;align-items:center;justify-content:center;color:var(--text-muted);text-decoration:none;font-size:0.9rem;transition:background 0.2s" onmouseover="this.style.background='var(--gold)';this.style.color='var(--dark)'" onmouseout="this.style.background='var(--slate)';this.style.color='var(--text-muted)'">f</a>
-          <a href="#" style="width:36px;height:36px;background:var(--slate);display:flex;align-items:center;justify-content:center;color:var(--text-muted);text-decoration:none;font-size:0.9rem;transition:background 0.2s" onmouseover="this.style.background='var(--gold)';this.style.color='var(--dark)'" onmouseout="this.style.background='var(--slate)';this.style.color='var(--text-muted)'">in</a>
-          <a href="#" style="width:36px;height:36px;background:var(--slate);display:flex;align-items:center;justify-content:center;color:var(--text-muted);text-decoration:none;font-size:0.9rem;transition:background 0.2s" onmouseover="this.style.background='var(--gold)';this.style.color='var(--dark)'" onmouseout="this.style.background='var(--slate)';this.style.color='var(--text-muted)'">ig</a>
-        </div>
-      </div>
+<!-- ===================== FOOTER ===================== -->
+<footer class="bg-navy-950 border-t border-white/5 py-12">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 flex flex-col md:flex-row items-center justify-between gap-6">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl sun-gradient flex items-center justify-center font-display font-bold text-navy-950 text-lg">ES</div>
       <div>
-        <div class="footer-col-title">Services</div>
-        <ul class="footer-links">
-          <li><a href="#services">Solar Installation</a></li>
-          <li><a href="#services">Battery Storage</a></li>
-          <li><a href="#services">Electrical Wiring</a></li>
-          <li><a href="#services">Industrial Power</a></li>
-          <li><a href="#services">Maintenance</a></li>
-        </ul>
-      </div>
-      <div>
-        <div class="footer-col-title">Company</div>
-        <ul class="footer-links">
-          <li><a href="#why">About Us</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#testimonials">Testimonials</a></li>
-          <li><a href="#process">How It Works</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </div>
-      <div>
-        <div class="footer-col-title">Certifications</div>
-        <ul class="footer-links">
-          <li><a href="#">COREN Certified</a></li>
-          <li><a href="#">ISO 9001:2015</a></li>
-          <li><a href="#">NAFDAC Registered</a></li>
-          <li><a href="#">NESREA Compliant</a></li>
-        </ul>
+        <p class="font-display font-bold text-white">Elite Solar</p>
+        <p class="text-xs text-leaf-400 uppercase tracking-widest -mt-0.5">Power Beyond Limits</p>
       </div>
     </div>
-    <div class="footer-bottom">
-      <div class="footer-copy">© 2024 <span>Elite Solar & Electricals</span>. All Rights Reserved.</div>
-      <div class="footer-badge">Power Beyond Limits</div>
+    <p class="text-slate-500 text-sm text-center md:text-left">
+      &copy; <span id="year"></span> Elite Solar. All rights reserved. Jos, Dadin Kowa, Kangan Sarki, Nigeria.
+    </p>
+    <div class="flex items-center gap-4">
+      <a href="https://wa.me/2348038971851?text=Hello%20Elite%20Solar" target="_blank" class="text-slate-400 hover:text-leaf-400 transition-colors" aria-label="WhatsApp">
+        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.6 6.32A8.86 8.86 0 0 0 12.05 4a8.94 8.94 0 0 0-7.74 13.4L3 21l3.7-1.28a8.9 8.9 0 0 0 4.32 1.1h.01a8.94 8.94 0 0 0 7.73-13.4 8.9 8.9 0 0 0-1.16-1.1zm-5.55 13.7a7.4 7.4 0 0 1-3.78-1.03l-.27-.16-2.81.97.94-2.74-.18-.28a7.43 7.43 0 0 1 11.6-9.04 7.4 7.4 0 0 1 2.17 5.26 7.46 7.46 0 0 1-7.67 7.02z"/></svg>
+      </a>
+      <a href="tel:08038971851" class="text-slate-400 hover:text-solar-500 transition-colors" aria-label="Phone">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
+      </a>
     </div>
   </div>
 </footer>
 
-<!-- SCROLL TO TOP -->
-<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+<!-- ===================== FLOATING WHATSAPP BUTTON ===================== -->
+<a href="https://wa.me/2348038971851?text=Hello%20Elite%20Solar" target="_blank"
+   class="fixed bottom-6 right-6 z-50 group" aria-label="Chat on WhatsApp">
+  <span class="relative flex items-center justify-center w-16 h-16 rounded-full bg-leaf-500 shadow-2xl shadow-leaf-500/40 hover:bg-leaf-600 hover:scale-110 transition-all duration-300">
+    <span class="whatsapp-pulse absolute"></span>
+    <svg class="w-8 h-8 text-white relative z-10" fill="currentColor" viewBox="0 0 24 24"><path d="M17.6 6.32A8.86 8.86 0 0 0 12.05 4a8.94 8.94 0 0 0-7.74 13.4L3 21l3.7-1.28a8.9 8.9 0 0 0 4.32 1.1h.01a8.94 8.94 0 0 0 7.73-13.4 8.9 8.9 0 0 0-1.16-1.1zm-5.55 13.7a7.4 7.4 0 0 1-3.78-1.03l-.27-.16-2.81.97.94-2.74-.18-.28a7.43 7.43 0 0 1 11.6-9.04 7.4 7.4 0 0 1 2.17 5.26 7.46 7.46 0 0 1-7.67 7.02zm4.07-5.56c-.22-.11-1.32-.65-1.52-.72-.2-.08-.35-.11-.5.11-.15.22-.57.72-.7.87-.13.15-.26.16-.48.05-.22-.1-.93-.34-1.78-1.1-.66-.59-1.1-1.31-1.23-1.53-.13-.22-.01-.34.1-.46.11-.11.25-.29.37-.43.12-.15.16-.25.24-.41.08-.16.04-.31-.04-.43-.08-.11-.41-.99-.56-1.36-.15-.36-.3-.31-.42-.32-.11 0-.24-.01-.37-.01-.13 0-.34.05-.52.25-.18.2-.69.67-.69 1.63 0 .96.7 1.89.8 2.02.1.13 1.36 2.08 3.32 2.83 1.96.75 1.96.5 2.31.47.35-.03 1.13-.46 1.29-.91.16-.45.16-.83.11-.91-.05-.08-.18-.13-.4-.24z"/></svg>
+  </span>
+  <span class="absolute right-full top-1/2 -translate-y-1/2 mr-3 px-3 py-1.5 rounded-lg bg-navy-800 border border-white/10 text-white text-xs font-medium whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+    Chat with us
+  </span>
+</a>
 
+<!-- ===================== SCRIPTS ===================== -->
 <script>
-  // NAV SCROLL
+  // Year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Navbar background on scroll
   const navbar = document.getElementById('navbar');
-  const scrollTopBtn = document.getElementById('scrollTop');
-
   window.addEventListener('scroll', () => {
-    if (window.scrollY > 80) {
-      navbar.classList.add('scrolled');
-      scrollTopBtn.classList.add('visible');
+    if (window.scrollY > 40) {
+      navbar.classList.add('bg-navy-950/90', 'backdrop-blur-md', 'border-b', 'border-white/5', 'shadow-lg', 'shadow-black/20');
     } else {
-      navbar.classList.remove('scrolled');
-      scrollTopBtn.classList.remove('visible');
+      navbar.classList.remove('bg-navy-950/90', 'backdrop-blur-md', 'border-b', 'border-white/5', 'shadow-lg', 'shadow-black/20');
     }
-    animateMeters();
-    animateCounters();
   });
 
-  // HAMBURGER
-  const hamburger = document.getElementById('hamburger');
-  const mobileMenu = document.getElementById('mobileMenu');
+  // Mobile menu toggle
+  const menuBtn = document.getElementById('menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const iconOpen = document.getElementById('icon-open');
+  const iconClose = document.getElementById('icon-close');
 
-  hamburger.addEventListener('click', () => {
-    hamburger.classList.toggle('open');
-    mobileMenu.classList.toggle('open');
+  menuBtn.addEventListener('click', () => {
+    mobileMenu.classList.toggle('hidden');
+    iconOpen.classList.toggle('hidden');
+    iconClose.classList.toggle('hidden');
   });
 
-  function closeMobile() {
-    hamburger.classList.remove('open');
-    mobileMenu.classList.remove('open');
-  }
+  // Close mobile menu on link click
+  document.querySelectorAll('.mobile-link').forEach(link => {
+    link.addEventListener('click', () => {
+      mobileMenu.classList.add('hidden');
+      iconOpen.classList.remove('hidden');
+      iconClose.classList.add('hidden');
+    });
+  });
 
-  // SCROLL REVEAL
-  const reveals = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+  // Scroll reveal animations
+  const revealEls = document.querySelectorAll('.reveal');
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
+        entry.target.classList.add('show');
+        observer.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.1 });
-  reveals.forEach(el => observer.observe(el));
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => observer.observe(el));
 
-  // METER ANIMATIONS
-  let metersAnimated = false;
-  function animateMeters() {
-    if (metersAnimated) return;
-    const fills = document.querySelectorAll('.meter-fill');
-    fills.forEach(f => {
-      const rect = f.getBoundingClientRect();
-      if (rect.top < window.innerHeight) {
-        f.classList.add('animated');
-        metersAnimated = true;
-      }
-    });
-  }
+  // Stagger reveal delays within grids
+  document.querySelectorAll('#services .reveal, #why-us .reveal, #projects .reveal').forEach((el, i) => {
+    el.style.transitionDelay = `${(i % 6) * 0.08}s`;
+  });
 
-  // COUNTER ANIMATION
-  let countersAnimated = false;
-  function animateCounters() {
-    if (countersAnimated) return;
-    const counters = document.querySelectorAll('.counter');
-    counters.forEach(counter => {
-      const rect = counter.getBoundingClientRect();
-      if (rect.top < window.innerHeight) {
-        countersAnimated = true;
-        const target = parseFloat(counter.getAttribute('data-target'));
-        const isDecimal = target % 1 !== 0;
-        const duration = 2000;
-        const step = target / (duration / 16);
-        let current = 0;
-        const update = () => {
-          current = Math.min(current + step, target);
-          counter.textContent = isDecimal ? current.toFixed(1) : Math.floor(current);
-          if (current < target) requestAnimationFrame(update);
-        };
-        update();
-      }
-    });
-  }
+  // Contact form (front-end only - redirects to WhatsApp with message)
+  const form = document.getElementById('contact-form');
+  const successMsg = document.getElementById('form-success');
 
-  // FORM SUBMIT
-  function handleSubmit(e) {
+  form.addEventListener('submit', (e) => {
     e.preventDefault();
-    const btn = e.target.querySelector('.form-submit');
-    btn.textContent = 'Sending...';
-    btn.disabled = true;
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const message = document.getElementById('message').value.trim();
+
+    successMsg.classList.remove('hidden');
+
+    const text = `Hello Elite Solar, my name is ${name} (${email}). ${message}`;
+    const waUrl = `https://wa.me/2348038971851?text=${encodeURIComponent(text)}`;
+
     setTimeout(() => {
-      document.getElementById('formSuccess').style.display = 'block';
-      btn.textContent = '✓ Sent!';
-      btn.style.background = '#4caf50';
-    }, 1200);
-  }
-
-  // GALLERY FILTER
-  function filterGallery(cat, btn) {
-    document.querySelectorAll('.gal-filter').forEach(b => b.classList.remove('active-filter'));
-    btn.classList.add('active-filter');
-    document.querySelectorAll('.gal-item').forEach(item => {
-      if (cat === 'all' || item.dataset.cat === cat) {
-        item.style.display = 'block';
-        item.style.opacity = '0';
-        setTimeout(() => { item.style.transition = 'opacity 0.3s'; item.style.opacity = '1'; }, 10);
-      } else {
-        item.style.display = 'none';
-      }
-    });
-  }
-
-  // LIGHTBOX
-  function openLightbox(src, caption) {
-    const lb = document.getElementById('lightbox');
-    document.getElementById('lightboxImg').src = src;
-    document.getElementById('lightboxCaption').textContent = caption;
-    lb.classList.add('open');
-    document.body.style.overflow = 'hidden';
-  }
-  function closeLightbox() {
-    document.getElementById('lightbox').classList.remove('open');
-    document.body.style.overflow = '';
-  }
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
-
-  // INIT
-  animateMeters();
-  animateCounters();
+      window.open(waUrl, '_blank');
+      form.reset();
+    }, 900);
+  });
 </script>
+
 </body>
 </html>
